@@ -1,0 +1,3727 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RMPP EP3 – Crane Department | Workforce & Shift Management System</title>
+<style>
+  :root {
+    --navy-950: #091124;
+    --navy-900: #0e1b38;
+    --navy-800: #162952;
+    --navy-700: #1e3a73;
+    --navy-600: #284b94;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --bg-body: #eef2f7;
+    --bg-card: #ffffff;
+    --bg-subtle: #f8fafc;
+    --bg-input: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-light: #94a3b8;
+    --border: #cbd5e1;
+    --border-light: #e2e8f0;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --green-text: #14532d;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --red-text: #7f1d1d;
+    --amber: #d97706;
+    --amber-bg: #fef3c7;
+    --amber-text: #78350f;
+    --purple: #7c3aed;
+    --purple-bg: #ede9fe;
+    --purple-text: #4c1d95;
+    --blue: #0284c7;
+    --blue-bg: #e0f2fe;
+    --blue-text: #0c4a6e;
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.10);
+    --radius: 14px;
+    --radius-sm: 10px;
+  }
+
+  [data-theme="dark"] {
+    --bg-body: #070c17;
+    --bg-card: #10192d;
+    --bg-subtle: #16223d;
+    --bg-input: #0b1222;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-light: #64748b;
+    --border: #27385c;
+    --border-light: #1b2844;
+    --green-bg: rgba(22, 163, 74, 0.22);
+    --green-text: #86efac;
+    --red-bg: rgba(220, 38, 38, 0.22);
+    --red-text: #fca5a5;
+    --amber-bg: rgba(217, 119, 6, 0.22);
+    --amber-text: #fcd34d;
+    --purple-bg: rgba(124, 58, 237, 0.22);
+    --purple-text: #c4b5fd;
+    --blue-bg: rgba(2, 132, 199, 0.22);
+    --blue-text: #7dd3fc;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
+    --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.6);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background: var(--bg-body);
+    color: var(--text-main);
+    font-size: 14px;
+    line-height: 1.45;
+    padding-bottom: 84px;
+  }
+
+  /* App Header */
+  .topbar {
+    background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+    color: #fff;
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid #3b82f6;
+    box-shadow: var(--shadow-md);
+  }
+  .topbar-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-badge {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 7px 11px;
+    border-radius: 10px;
+    letter-spacing: 0.6px;
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 2px 6px rgba(37,99,235,0.4);
+  }
+  .brand-title h1 { font-size: 16px; font-weight: 800; letter-spacing: 0.3px; }
+  .brand-title p { font-size: 11px; color: #cbd5e1; }
+
+  .live-clock-pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 5px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #e2e8f0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .global-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .date-nav-pill {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 10px;
+    padding: 2px;
+  }
+  .date-nav-pill button {
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+  .date-nav-pill button:hover { background: rgba(255,255,255,0.18); }
+  .date-nav-pill input[type="date"] {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 4px 6px;
+    font-family: inherit;
+    color-scheme: dark;
+  }
+  .icon-btn {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #fff;
+    padding: 7px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .icon-btn:hover { background: rgba(255,255,255,0.22); }
+
+  /* Desktop Navigation Tabs */
+  .nav-bar {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 64px;
+    z-index: 90;
+    overflow-x: auto;
+    scrollbar-width: none;
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    padding: 4px 12px;
+    gap: 6px;
+  }
+  .nav-tab {
+    background: transparent;
+    border: none;
+    border-radius: 999px;
+    color: var(--text-muted);
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: 0.15s;
+  }
+  .nav-tab:hover { color: var(--text-main); background: var(--bg-subtle); }
+  .nav-tab.active {
+    color: #fff;
+    background: var(--navy-800);
+  }
+
+  /* App Bottom Dock (Mobile One-Hand Friendly) */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    bottom: 8px;
+    left: 10px;
+    right: 10px;
+    background: var(--navy-950);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 18px;
+    z-index: 120;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 5px 4px;
+    box-shadow: var(--shadow-md);
+  }
+  .mobile-nav button {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 2px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+  }
+  .mobile-nav button.active {
+    color: #fff;
+    background: rgba(37, 99, 235, 0.35);
+  }
+  .mobile-nav button span.ico { font-size: 16px; }
+
+  @media (max-width: 768px) {
+    .mobile-nav { display: grid; }
+    .nav-bar { top: 108px; }
+  }
+
+  /* Layout Container */
+  .container {
+    max-width: 1400px;
+    margin: 16px auto;
+    padding: 0 14px;
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* App Cards & Panels */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+  }
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-subtitle { font-size: 12px; color: var(--text-muted); }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-top: 4px solid var(--navy-700);
+    border-radius: var(--radius);
+    padding: 13px 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .kpi-card.green { border-top-color: var(--green); }
+  .kpi-card.red { border-top-color: var(--red); }
+  .kpi-card.amber { border-top-color: var(--amber); }
+  .kpi-card.purple { border-top-color: var(--purple); }
+  .kpi-card.blue { border-top-color: var(--blue); }
+  .kpi-label { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.4px; }
+  .kpi-value { font-size: 23px; font-weight: 800; margin-top: 3px; color: var(--text-main); }
+  .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Quick Action Strip on Dashboard */
+  .quick-dock {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .quick-tile {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--text-main);
+    box-shadow: var(--shadow-sm);
+    transition: 0.14s;
+    text-align: left;
+  }
+  .quick-tile:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+  .quick-tile .qt-ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    background: var(--bg-subtle);
+    flex-shrink: 0;
+  }
+
+  /* Jump Chips */
+  .jump-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .jump-chip {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-main);
+    box-shadow: var(--shadow-sm);
+  }
+  .jump-chip:hover { border-color: var(--accent); background: var(--bg-subtle); }
+
+  /* Forms & Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: 0.12s;
+    min-height: 38px;
+  }
+  .btn:hover { background: var(--bg-subtle); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary { background: var(--navy-800); border-color: var(--navy-800); color: #fff; }
+  .btn-primary:hover { background: var(--navy-700); }
+  .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-accent:hover { background: var(--accent-hover); }
+  .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
+  .btn-red { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn-amber { background: var(--amber); border-color: var(--amber); color: #fff; }
+  .btn-purple { background: var(--purple); border-color: var(--purple); color: #fff; }
+  .btn-sm { padding: 5px 9px; font-size: 11px; min-height: 32px; }
+
+  input, select, textarea {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    min-height: 38px;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 4px; }
+  .form-group label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .badge-P { background: var(--green-bg); color: var(--green-text); }
+  .badge-A { background: var(--red-bg); color: var(--red-text); }
+  .badge-HD { background: var(--amber-bg); color: var(--amber-text); }
+  .badge-WO { background: var(--purple-bg); color: var(--purple-text); }
+  .badge-L, .badge-H { background: var(--blue-bg); color: var(--blue-text); }
+  .badge-neutral { background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border); }
+
+  /* Shift Allocation Board */
+  .shift-board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .shift-col {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    min-height: 230px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .shift-col.drag-over {
+    border: 2px dashed var(--accent);
+    background: var(--blue-bg);
+  }
+  .shift-col-head {
+    background: var(--navy-800);
+    color: #fff;
+    padding: 10px 12px;
+    border-radius: 13px 13px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .shift-col-head.shift-B { background: #1e40af; }
+  .shift-col-head.shift-C { background: #312e81; }
+  .shift-col-head.shift-General { background: #0f766e; }
+  .shift-col-title { font-weight: 800; font-size: 14px; }
+  .shift-col-time { font-size: 11px; opacity: 0.88; }
+  .shift-col-body {
+    padding: 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .alloc-chip {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: grab;
+    box-shadow: var(--shadow-sm);
+  }
+  .alloc-chip:active { cursor: grabbing; }
+  .alloc-chip-info { display: flex; flex-direction: column; }
+  .alloc-chip-name { font-weight: 700; font-size: 13px; }
+  .alloc-chip-id { font-size: 11px; color: var(--text-muted); }
+  .alloc-chip-actions { display: flex; align-items: center; gap: 4px; }
+
+  .unassigned-pool {
+    background: var(--bg-subtle);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-top: 14px;
+  }
+  .pool-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .pool-chip {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: grab;
+  }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+  }
+  th {
+    background: var(--navy-900);
+    color: #fff;
+    font-weight: 700;
+    padding: 10px;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: middle;
+  }
+  tr:nth-child(even) td { background: var(--bg-subtle); }
+  tr:hover td { background: rgba(37, 99, 235, 0.06); }
+
+  /* Attendance Quick Status Buttons */
+  .status-group { display: flex; flex-wrap: wrap; gap: 5px; }
+  .st-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-main);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 6px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+    min-width: 34px;
+    text-align: center;
+  }
+  .st-btn.active-P { background: var(--green); color: #fff; border-color: var(--green); }
+  .st-btn.active-A { background: var(--red); color: #fff; border-color: var(--red); }
+  .st-btn.active-HD { background: var(--amber); color: #fff; border-color: var(--amber); }
+  .st-btn.active-WO { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .st-btn.active-L, .st-btn.active-H {
+    background: var(--blue); color: #fff; border-color: var(--blue);
+  }
+
+  /* Calendar Grid */
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .cal-head {
+    text-align: center;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 8px 4px;
+    background: var(--navy-800);
+    color: #fff;
+    border-radius: 8px;
+  }
+  .cal-cell {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    min-height: 92px;
+    padding: 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: 0.12s;
+  }
+  .cal-cell:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .cal-cell.empty { background: var(--bg-subtle); opacity: 0.45; cursor: default; }
+  .cal-cell.selected { border: 2px solid var(--accent); box-shadow: 0 0 0 2px rgba(37,99,235,0.2); }
+  .cal-day-num { font-weight: 800; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+  .cal-pills { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
+  .cal-pill { font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; }
+
+  /* Alerts & Banners */
+  .alert {
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-left: 4px solid;
+  }
+  .alert-warn { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber); }
+  .alert-info { background: var(--blue-bg); color: var(--blue-text); border-color: var(--blue); }
+  .alert-danger { background: var(--red-bg); color: var(--red-text); border-color: var(--red); }
+  .alert-success { background: var(--green-bg); color: var(--green-text); border-color: var(--green); }
+
+  /* Charts */
+  .chart-bars { display: flex; flex-direction: column; gap: 10px; }
+  .bar-row { display: grid; grid-template-columns: 140px 1fr 75px; align-items: center; gap: 10px; font-size: 12px; }
+  .bar-track { background: var(--bg-subtle); height: 14px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border-light); }
+  .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.3s; }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 17, 34, 0.65);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 18px;
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 86px;
+    right: 16px;
+    background: var(--navy-950);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 300;
+    border-left: 4px solid var(--green);
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+
+  .footer-credit {
+    text-align: center;
+    padding: 18px 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+  }
+
+  @media print {
+    .topbar, .nav-bar, .mobile-nav, .no-print, .btn, select, input, .quick-dock, .jump-chips { display: none !important; }
+    body { background: #fff; color: #000; padding: 0; }
+    .card { border: 1px solid #000; box-shadow: none; break-inside: avoid; }
+    .section { display: block !important; }
+    .section:not(.print-target) { display: none !important; }
+    th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP APP HEADER WITH LIVE DATE & TIME -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge" id="hdrPlantBadge">RMPP EP3</div>
+      <div class="brand-title">
+        <h1 id="hdrDeptTitle">CRANE DEPARTMENT</h1>
+        <p id="hdrDateInfo">Loading selected date...</p>
+      </div>
+    </div>
+
+    <div class="live-clock-pill" id="liveClockPill" title="Current System Date & Live Time">
+      🕒 <span id="liveDateTimeText">Loading live clock...</span>
+    </div>
+
+    <div class="global-controls">
+      <div class="date-nav-pill" title="Active Working Date (Dec 2026 – Dec 2031)">
+        <button onclick="shiftActiveDate(-1)" title="Previous Day">◀</button>
+        <input type="date" id="globalDatePicker" min="2026-12-01" max="2031-12-31">
+        <button onclick="shiftActiveDate(1)" title="Next Day">▶</button>
+      </div>
+      <button class="icon-btn" onclick="jumpToDefaultDate()" title="Go to Today / Start">📅 Today</button>
+      <button class="icon-btn" onclick="shareWhatsAppDaily()" title="Quick Share WhatsApp Report">📲 WA</button>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeToggleBtn" title="Toggle Dark/Light Mode">🌙 Dark</button>
+    </div>
+  </div>
+</header>
+
+<!-- NAVIGATION TABS -->
+<nav class="nav-bar">
+  <div class="nav-inner" id="desktopNav">
+    <button class="nav-tab active" data-tab="dashboard">📊 Dashboard</button>
+    <button class="nav-tab" data-tab="allocation">🔄 Daily Shift Allocation</button>
+    <button class="nav-tab" data-tab="attendance">✅ Daily Attendance</button>
+    <button class="nav-tab" data-tab="overtime">⏱️ Overtime Register</button>
+    <button class="nav-tab" data-tab="monthly">📑 Monthly Summary</button>
+    <button class="nav-tab" data-tab="shiftwise">🔀 Shift-Wise & History</button>
+    <button class="nav-tab" data-tab="calendar">🗓️ Calendar View</button>
+    <button class="nav-tab" data-tab="employees">👷 Employee Master</button>
+    <button class="nav-tab" data-tab="reports">📤 WhatsApp & Export</button>
+    <button class="nav-tab" data-tab="settings">⚙️ Settings & Backup</button>
+  </div>
+</nav>
+
+<!-- MOBILE ONE-HAND BOTTOM DOCK -->
+<nav class="mobile-nav" id="mobileNav">
+  <button class="active" data-tab="dashboard"><span class="ico">📊</span>Dash</button>
+  <button data-tab="allocation"><span class="ico">🔄</span>Shifts</button>
+  <button data-tab="attendance"><span class="ico">✅</span>Attend</button>
+  <button data-tab="overtime"><span class="ico">⏱️</span>OT</button>
+  <button data-tab="monthly"><span class="ico">📑</span>Reports</button>
+</nav>
+
+<main class="container">
+
+  <!-- ========================================================= -->
+  <!-- 1. APP DASHBOARD (WITH ALL QUICK FIXTURES & CONTROLS)     -->
+  <!-- ========================================================= -->
+  <section id="sec-dashboard" class="section active">
+    <div id="dashAlerts"></div>
+
+    <!-- Clickable Jump Chips for Unallocated / Missing Attendance -->
+    <div class="jump-chips" id="dashJumpChips"></div>
+
+    <!-- Quick Action Fixture Dock -->
+    <div class="quick-dock">
+      <button class="quick-tile" onclick="switchTab('allocation')">
+        <span class="qt-ico">🔄</span>
+        <span>Allocate Today's Shifts</span>
+      </button>
+      <button class="quick-tile" onclick="switchTab('attendance')">
+        <span class="qt-ico">✅</span>
+        <span>Mark Daily Attendance</span>
+      </button>
+      <button class="quick-tile" onclick="rotateShiftsFromPreviousDay()">
+        <span class="qt-ico">🔁</span>
+        <span>Rotate Shifts (A→B→C→G)</span>
+      </button>
+      <button class="quick-tile" onclick="switchTab('overtime')">
+        <span class="qt-ico">⏱️</span>
+        <span>Log Overtime</span>
+      </button>
+      <button class="quick-tile" onclick="shareWhatsAppDaily()">
+        <span class="qt-ico">📲</span>
+        <span>Share WhatsApp Report</span>
+      </button>
+      <button class="quick-tile" onclick="switchTab('monthly')">
+        <span class="qt-ico">📑</span>
+        <span>Monthly Summary</span>
+      </button>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid" id="dashKpiGrid"></div>
+
+    <!-- Monthly Overtime Cost & Breakdown Card -->
+    <div class="card" id="dashOtCostCard"></div>
+
+    <!-- Quick Inline Attendance Fixture on Dashboard -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">⚡ Quick Dashboard Attendance Fixture</div>
+          <div class="card-subtitle" id="dashQuickAttSubtitle">Mark P / A / HD / WO / L / H directly from Dashboard</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button class="btn btn-sm btn-green" onclick="bulkAttendance('P')">✔ All Present</button>
+          <button class="btn btn-sm btn-purple" onclick="bulkAttendance('WO')">🟣 All WO</button>
+          <button class="btn btn-sm btn-primary" onclick="saveDailyAttendanceExplicit()">💾 Save</button>
+        </div>
+      </div>
+      <div class="table-wrap" id="dashQuickAttendanceWrap"></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:16px;">
+      <!-- Today's Shift Deployment Snapshot -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🏗️ Shift Deployment Snapshot</div>
+            <div class="card-subtitle" id="dashSelectedDateLabel">Selected Date</div>
+          </div>
+          <button class="btn btn-sm btn-primary" onclick="switchTab('allocation')">Full Roster</button>
+        </div>
+        <div id="dashShiftBreakdown"></div>
+      </div>
+
+      <!-- Monthly Attendance & OT Visual Chart -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📈 Monthly Attendance & OT Chart</div>
+            <div class="card-subtitle" id="dashMonthLabel">December 2026</div>
+          </div>
+          <div style="display:flex; gap:4px;">
+            <button class="btn btn-sm" onclick="shiftActiveMonth(-1)">◀</button>
+            <button class="btn btn-sm" onclick="shiftActiveMonth(1)">▶</button>
+          </div>
+        </div>
+        <div id="dashMonthlyCharts"></div>
+      </div>
+    </div>
+
+    <!-- 7-Day Rolling Summary -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">📅 7-Day Rolling Shift & Attendance Summary</div>
+          <div class="card-subtitle">Centered around active selected date</div>
+        </div>
+        <button class="btn btn-sm btn-green" onclick="shareWhatsAppDaily()">📲 Share Daily WhatsApp</button>
+      </div>
+      <div class="table-wrap" id="dashWeeklyTable"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 3. DATE-WISE DAILY SHIFT ALLOCATION                       -->
+  <!-- ========================================================= -->
+  <section id="sec-allocation" class="section">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">🔄 DAILY SHIFT ALLOCATION REGISTER</div>
+          <div class="card-subtitle" id="allocDateSubtitle">Date-specific independent roster (No auto-carryover)</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button class="btn btn-sm btn-primary" onclick="copyPreviousDayAllocation()">📋 Copy Previous Day</button>
+          <button class="btn btn-sm" onclick="rotateShiftsFromPreviousDay()">🔁 Rotate Prev Day (A→B→C→G)</button>
+          <button class="btn btn-sm" onclick="openCopyFromDateModal()">📆 Copy From Date</button>
+          <button class="btn btn-sm" onclick="assignRemainingToGeneral()">⚡ Remaining → General</button>
+          <button class="btn btn-sm btn-red" onclick="clearDateAllocation()">🗑️ Clear Date</button>
+          <button class="btn btn-sm btn-green" onclick="switchTab('attendance')">Attendance ➜</button>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:var(--bg-subtle); padding:10px; border-radius:10px; border:1px solid var(--border);">
+        <select id="allocEmpSelect" style="flex:1; min-width:200px;">
+          <option value="">-- Select Active Employee --</option>
+        </select>
+        <select id="allocShiftSelect" style="min-width:160px;">
+          <option value="A">A Shift</option>
+          <option value="B">B Shift</option>
+          <option value="C">C Shift</option>
+          <option value="General">General Shift</option>
+        </select>
+        <button class="btn btn-accent" onclick="addEmployeeToShiftFromSelect()">➕ Allocate to Shift</button>
+      </div>
+
+      <div id="allocCompletionBanner" style="margin-top:10px;"></div>
+      <div class="shift-board" id="shiftBoard"></div>
+
+      <div class="unassigned-pool">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <strong style="font-size:13px;">👷 Unallocated Active Employees for <span id="unallocDateLabel"></span> (<span id="unallocCount">0</span>)</strong>
+          <span style="font-size:11px; color:var(--text-muted);">Tap a quick shift button or drag card into a shift column</span>
+        </div>
+        <div class="pool-chips" id="unassignedPool"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">📋 Date-Wise Shift Allocation Table</div>
+        <div class="card-subtitle">Verified roster for selected date</div>
+      </div>
+      <div class="table-wrap" id="allocSummaryTable"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 4. DAILY ATTENDANCE REGISTER (P, A, HD, WO, L, H)         -->
+  <!-- ========================================================= -->
+  <section id="sec-attendance" class="section">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">✅ DAILY ATTENDANCE REGISTER</div>
+          <div class="card-subtitle" id="attDateSubtitle">P = Present • A = Absent • HD = Half Day • WO = Weekly Off • L = Leave • H = Holiday</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button class="btn btn-sm btn-green" onclick="bulkAttendance('P')">✔ All Present</button>
+          <button class="btn btn-sm btn-red" onclick="bulkAttendance('A')">✖ All Absent</button>
+          <button class="btn btn-sm btn-purple" onclick="bulkAttendance('WO')">🟣 All Weekly Off</button>
+          <button class="btn btn-sm" onclick="bulkAttendance('')">🧹 Clear</button>
+          <button class="btn btn-sm btn-primary" onclick="toggleDateLock()" id="btnLockDate">🔒 Lock Date</button>
+        </div>
+      </div>
+
+      <div id="attLockBanner"></div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; align-items:center;">
+        <input type="text" id="dailyGeneralRemark" placeholder="Daily shift / crane operation remarks for this date..." style="flex:1; min-width:240px;">
+        <button class="btn btn-accent" onclick="saveDailyAttendanceExplicit()">💾 Save Daily Attendance</button>
+        <button class="btn btn-green" onclick="shareWhatsAppDaily()">📲 Share WhatsApp</button>
+      </div>
+
+      <div class="table-wrap" id="attendanceTableWrap"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 6. OVERTIME MANAGEMENT REGISTER                           -->
+  <!-- ========================================================= -->
+  <section id="sec-overtime" class="section">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">⏱️ OVERTIME MANAGEMENT REGISTER</div>
+          <div class="card-subtitle">Normal OT, Holiday OT, Weekly Off OT & Emergency OT</div>
+        </div>
+        <button class="btn btn-sm btn-primary" onclick="switchTab('settings')">⚙️ Configure OT Rates</button>
+      </div>
+
+      <form id="otForm" onsubmit="saveOvertimeEntry(event)" style="background:var(--bg-subtle); padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:14px;">
+        <input type="hidden" id="otEditId">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="otDate" min="2026-12-01" max="2031-12-31" required>
+          </div>
+          <div class="form-group">
+            <label>Employee</label>
+            <select id="otEmpId" required></select>
+          </div>
+          <div class="form-group">
+            <label>Overtime Category</label>
+            <select id="otCategory" onchange="recalcOtHours()">
+              <option value="Normal OT">Normal OT</option>
+              <option value="Holiday OT">Holiday OT</option>
+              <option value="Weekly Off OT">Weekly Off OT</option>
+              <option value="Emergency OT">Emergency OT</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Regular Duty Hrs</label>
+            <input type="number" id="otRegHours" step="0.5" min="0" max="24" value="8">
+          </div>
+          <div class="form-group">
+            <label>OT Start Time</label>
+            <input type="time" id="otStartTime" onchange="recalcOtHours()">
+          </div>
+          <div class="form-group">
+            <label>OT End Time</label>
+            <input type="time" id="otEndTime" onchange="recalcOtHours()">
+          </div>
+          <div class="form-group">
+            <label>Total OT Hours</label>
+            <input type="number" id="otTotalHours" step="0.25" min="0.25" max="24" required oninput="updateOtPayPreview()">
+          </div>
+          <div class="form-group">
+            <label>Approval Status</label>
+            <select id="otStatus">
+              <option value="Approved">Approved</option>
+              <option value="Pending">Pending</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Overtime Reason</label>
+            <input type="text" id="otReason" placeholder="e.g., Crane breakdown / Shift relief">
+          </div>
+          <div class="form-group">
+            <label>Supervisor Remarks</label>
+            <input type="text" id="otRemarks" placeholder="Verified by shift in-charge">
+          </div>
+        </div>
+        <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span id="otEstPayPreview" style="font-size:12px; font-weight:700; color:var(--accent);"></span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-sm" onclick="resetOtForm()">Reset</button>
+            <button type="submit" class="btn btn-accent">💾 Save Overtime Entry</button>
+          </div>
+        </div>
+      </form>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; align-items:center;">
+        <select id="otFilterScope" onchange="renderOvertimeSection()">
+          <option value="month">Current Selected Month</option>
+          <option value="date">Current Selected Date Only</option>
+          <option value="all">All Records (2026–2031)</option>
+        </select>
+        <input type="text" id="otSearchInput" placeholder="Search employee or reason..." oninput="renderOvertimeSection()" style="flex:1; min-width:180px;">
+      </div>
+      <div class="table-wrap" id="otTableWrap"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 7 & 8. MONTHLY EMPLOYEE ATTENDANCE SUMMARY                -->
+  <!-- ========================================================= -->
+  <section id="sec-monthly" class="section">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">📑 MONTHLY EMPLOYEE ATTENDANCE SUMMARY</div>
+          <div class="card-subtitle" id="monthlyHeaderLabel">December 2026</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <button class="btn btn-sm" onclick="shiftActiveMonth(-1)">◀ Prev</button>
+          <input type="month" id="monthlyPicker" min="2026-12" max="2031-12">
+          <button class="btn btn-sm" onclick="shiftActiveMonth(1)">Next ▶</button>
+          <button class="btn btn-sm btn-primary" id="btnCloseMonth" onclick="toggleMonthClose()">🔒 Close Month</button>
+        </div>
+      </div>
+
+      <div id="monthClosedBanner"></div>
+      <div class="kpi-grid" id="monthlyHighlightCards"></div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; align-items:center;">
+        <input type="text" id="monthlySearch" placeholder="Search employee name or ID..." oninput="renderMonthlySection()" style="flex:1; min-width:200px;">
+        <select id="monthlySort" onchange="renderMonthlySection()">
+          <option value="id">Sort by Employee ID</option>
+          <option value="attDesc">Ranking: Attendance % (High to Low)</option>
+          <option value="attAsc">Attendance % (Low to High)</option>
+          <option value="otDesc">Highest Overtime Hours</option>
+          <option value="absDesc">Highest Absences</option>
+        </select>
+        <button class="btn btn-sm btn-green" onclick="shareWhatsAppMonthly()">📲 Share Summary</button>
+        <button class="btn btn-sm" onclick="exportMonthlyCSV()">📥 Export CSV</button>
+      </div>
+
+      <div class="alert alert-info" id="formulaExplanationBox" style="font-size:12px;"></div>
+      <div class="table-wrap" id="monthlySummaryTableWrap"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🏭 Shift-Wise Monthly Deployment Totals</div>
+        <div class="card-subtitle">Total man-shifts and attendance breakdown per shift</div>
+      </div>
+      <div class="table-wrap" id="monthlyShiftTotalsWrap"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 9. SHIFT-WISE MONTHLY REPORT & EMPLOYEE WORK HISTORY      -->
+  <!-- ========================================================= -->
+  <section id="sec-shiftwise" class="section">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">🔀 SHIFT-WISE MONTHLY REPORT & EMPLOYEE WORK HISTORY</div>
+          <div class="card-subtitle">Day-by-day shift rotation, attendance, half-day & overtime log</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <select id="historyEmpSelect" onchange="renderShiftwiseHistory()" style="min-width:210px;"></select>
+          <select id="historyRangeSelect" onchange="renderShiftwiseHistory()">
+            <option value="month">Selected Month Only</option>
+            <option value="all">Full History (Dec 2026 – Dec 2031)</option>
+          </select>
+          <button class="btn btn-sm" onclick="printSection('sec-shiftwise')">🖨️ Print Report</button>
+        </div>
+      </div>
+
+      <div id="empHistoryKpis" class="kpi-grid"></div>
+      <div class="table-wrap" id="empHistoryTableWrap"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 10. MONTHLY CALENDAR VIEW                                 -->
+  <!-- ========================================================= -->
+  <section id="sec-calendar" class="section">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">🗓️ MONTHLY INTERACTIVE CALENDAR VIEW</div>
+          <div class="card-subtitle" id="calSubtitle">Click any date to inspect or edit shifts & attendance</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <select id="calEmpFilter" onchange="renderCalendarView()">
+            <option value="ALL">All Employees (Department View)</option>
+          </select>
+          <button class="btn btn-sm" onclick="shiftActiveMonth(-1)">◀ Prev</button>
+          <button class="btn btn-sm" onclick="shiftActiveMonth(1)">Next ▶</button>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; font-size:11px;">
+        <span class="badge badge-P">P = Present</span>
+        <span class="badge badge-A">A = Absent</span>
+        <span class="badge badge-HD">HD = Half Day</span>
+        <span class="badge badge-WO">WO = Weekly Off</span>
+        <span class="badge badge-L">L = Leave / H = Holiday</span>
+        <span class="badge badge-neutral">⏱️ OT Recorded</span>
+      </div>
+
+      <div class="cal-grid" id="calendarGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 2. EMPLOYEE MASTER REGISTER                               -->
+  <!-- ========================================================= -->
+  <section id="sec-employees" class="section">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">👷 EMPLOYEE MASTER REGISTER</div>
+          <div class="card-subtitle">Dynamic roster (No employee is permanently locked to any shift)</div>
+        </div>
+        <button class="btn btn-accent" onclick="openEmpModal()">➕ Add New Employee</button>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <input type="text" id="empSearchInput" placeholder="Search by Name, Employee ID, or Designation..." oninput="renderEmployeesTable()" style="flex:1; min-width:220px;">
+        <select id="empStatusFilter" onchange="renderEmployeesTable()">
+          <option value="ALL">All Statuses</option>
+          <option value="Active">Active Only</option>
+          <option value="Inactive">Inactive Only</option>
+        </select>
+      </div>
+
+      <div class="table-wrap" id="empMasterTableWrap"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 11. WHATSAPP SHARING & REPORT EXPORT                      -->
+  <!-- ========================================================= -->
+  <section id="sec-reports" class="section">
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:16px;">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📲 WHATSAPP REPORT BUILDER & SENDER</div>
+            <div class="card-subtitle">Styled with *bold* shifts, dates & totals for WhatsApp</div>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+          <button class="btn btn-sm btn-primary" onclick="generateWaPreview('daily')">Daily Attendance</button>
+          <button class="btn btn-sm" onclick="generateWaPreview('shiftwise')">Shift Allocation</button>
+          <button class="btn btn-sm" onclick="generateWaPreview('monthly')">Monthly Summary</button>
+          <button class="btn btn-sm" onclick="generateWaPreview('overtime')">Overtime Report</button>
+        </div>
+
+        <div class="form-group" style="margin-bottom:10px;">
+          <label>Optional Direct WhatsApp Number (with country code, e.g., 919876543210)</label>
+          <input type="tel" id="waTargetPhone" placeholder="Leave blank to open WhatsApp contact/group picker">
+        </div>
+
+        <textarea id="waPreviewText" rows="15" style="width:100%; font-family:monospace; font-size:12px; line-height:1.45;"></textarea>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+          <button class="btn btn-green" onclick="openWhatsAppDirect()">🟢 Open in WhatsApp</button>
+          <button class="btn btn-primary" onclick="shareViaSystemShare()">📤 System Share</button>
+          <button class="btn btn-accent" onclick="copyWaReport()">📋 Copy Formatted Text</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📤 EXPORT, HTML DOWNLOAD & PRINT</div>
+            <div class="card-subtitle">Offline CSV, JSON, HTML file & Print-ready PDF layouts</div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="padding:12px; border:1px solid var(--border); border-radius:10px; background:var(--bg-subtle);">
+            <strong>1. Excel-Compatible CSV Exports</strong>
+            <p style="font-size:12px; color:var(--text-muted); margin:4px 0 8px;">Download clean UTF-8 CSV spreadsheets for Excel or Google Sheets.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button class="btn btn-sm btn-primary" onclick="exportDailyCSV()">📥 Daily Register CSV</button>
+              <button class="btn btn-sm btn-primary" onclick="exportMonthlyCSV()">📥 Monthly Summary CSV</button>
+              <button class="btn btn-sm btn-primary" onclick="exportDetailedMatrixCSV()">📥 Full Month Matrix CSV</button>
+              <button class="btn btn-sm btn-primary" onclick="exportOvertimeCSV()">📥 Overtime Register CSV</button>
+            </div>
+          </div>
+
+          <div style="padding:12px; border:1px solid var(--border); border-radius:10px; background:var(--bg-subtle);">
+            <strong>2. Printable Register & PDF Export</strong>
+            <p style="font-size:12px; color:var(--text-muted); margin:4px 0 8px;">Print directly or choose "Save as PDF" in your browser print dialog.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button class="btn btn-sm" onclick="printSection('sec-attendance')">🖨️ Print Daily Attendance</button>
+              <button class="btn btn-sm" onclick="printSection('sec-monthly')">🖨️ Print Monthly Summary</button>
+              <button class="btn btn-sm" onclick="printSection('sec-shiftwise')">🖨️ Print Employee History</button>
+            </div>
+          </div>
+
+          <div style="padding:12px; border:1px solid var(--border); border-radius:10px; background:var(--bg-subtle);">
+            <strong>3. HTML App File & JSON Backup</strong>
+            <p style="font-size:12px; color:var(--text-muted); margin:4px 0 8px;">Save this standalone HTML file to your phone/PC or back up all database records in JSON.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button class="btn btn-sm btn-accent" onclick="downloadHtmlAppFile()">⬇️ Download .HTML File</button>
+              <button class="btn btn-sm btn-green" onclick="exportJsonBackup()">💾 JSON Backup</button>
+              <button class="btn btn-sm btn-amber" onclick="document.getElementById('jsonImportFile').click()">📂 Restore JSON</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 13 & 14. SETTINGS & DATABASE MANAGEMENT                   -->
+  <!-- ========================================================= -->
+  <section id="sec-settings" class="section">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">⚙️ SYSTEM CONFIGURATION & RULES</div>
+          <div class="card-subtitle">All timings, formulas, and rates are editable and saved locally</div>
+        </div>
+        <button class="btn btn-accent" onclick="saveSettingsForm()">💾 Save All Settings</button>
+      </div>
+
+      <form id="settingsForm" onsubmit="event.preventDefault(); saveSettingsForm();">
+        <h4 style="margin-bottom:8px; color:var(--accent);">1. Plant & Department Identity</h4>
+        <div class="form-grid" style="margin-bottom:16px;">
+          <div class="form-group">
+            <label>Plant / Location Code</label>
+            <input type="text" id="setPlantName">
+          </div>
+          <div class="form-group">
+            <label>Department Name</label>
+            <input type="text" id="setDeptName">
+          </div>
+          <div class="form-group">
+            <label>Default Regular Duty Hours</label>
+            <input type="number" id="setRegHours" step="0.5" min="1" max="24">
+          </div>
+        </div>
+
+        <h4 style="margin-bottom:8px; color:var(--accent);">2. Shift Timings</h4>
+        <div class="form-grid" style="margin-bottom:16px;">
+          <div class="form-group">
+            <label>A Shift Timing</label>
+            <input type="text" id="setShiftA">
+          </div>
+          <div class="form-group">
+            <label>B Shift Timing</label>
+            <input type="text" id="setShiftB">
+          </div>
+          <div class="form-group">
+            <label>C Shift Timing</label>
+            <input type="text" id="setShiftC">
+          </div>
+          <div class="form-group">
+            <label>General Shift Timing</label>
+            <input type="text" id="setShiftG">
+          </div>
+        </div>
+
+        <h4 style="margin-bottom:8px; color:var(--accent);">3. Attendance, Half-Day & Weekly Off Calculation Rules</h4>
+        <div class="form-grid" style="margin-bottom:16px;">
+          <div class="form-group">
+            <label>Half-Day Present Credit (Default: 0.5)</label>
+            <input type="number" id="setHalfDayWeight" step="0.05" min="0.1" max="1">
+          </div>
+          <div class="form-group">
+            <label>Attendance % Denominator Rule</label>
+            <select id="setAttDenomRule">
+              <option value="allocated_minus_wo_h">Allocated Days minus WO & Holiday (Eligible Working Days)</option>
+              <option value="allocated_all">All Allocated Shift Days</option>
+              <option value="working_plus_leave">Present + Half-Day + Absent Only</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Weekly Off Rule Description</label>
+            <input type="text" id="setWoRuleText" placeholder="e.g., 1 Rotational WO per 6 working days">
+          </div>
+          <div class="form-group">
+            <label>Excessive Absence Alert Threshold (Days/Month)</label>
+            <input type="number" id="setAbsenceThreshold" min="1" max="31">
+          </div>
+        </div>
+
+        <h4 style="margin-bottom:8px; color:var(--accent);">4. Overtime Rates (per hour)</h4>
+        <div class="form-grid" style="margin-bottom:16px;">
+          <div class="form-group">
+            <label>Currency Symbol</label>
+            <input type="text" id="setCurrency" maxlength="5">
+          </div>
+          <div class="form-group">
+            <label>Normal OT Rate (per hour)</label>
+            <input type="number" id="setRateNormal" step="1" min="0">
+          </div>
+          <div class="form-group">
+            <label>Holiday OT Rate (per hour)</label>
+            <input type="number" id="setRateHoliday" step="1" min="0">
+          </div>
+          <div class="form-group">
+            <label>Weekly Off OT Rate (per hour)</label>
+            <input type="number" id="setRateWo" step="1" min="0">
+          </div>
+          <div class="form-group">
+            <label>Emergency OT Rate (per hour)</label>
+            <input type="number" id="setRateEmergency" step="1" min="0">
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">🛡️ INDEXEDDB STORAGE, BACKUP & DATA INTEGRITY</div>
+          <div class="card-subtitle">Offline-first local database supporting Dec 2026 – Dec 2031</div>
+        </div>
+      </div>
+      <div id="dbHealthStatus" style="margin-bottom:12px;"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button class="btn btn-green" onclick="exportJsonBackup()">💾 Export Full JSON Backup</button>
+        <button class="btn btn-amber" onclick="document.getElementById('jsonImportFile').click()">📂 Import & Validate JSON</button>
+        <input type="file" id="jsonImportFile" accept=".json" style="display:none" onchange="importJsonBackup(event)">
+        <button class="btn" onclick="runDataIntegrityCheck()">🔍 Run Data Integrity Check</button>
+        <button class="btn btn-red" onclick="factoryResetSystem()">⚠️ Reset Database to Default</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer-credit">
+  <strong>RMPP EP3 – CRANE DEPARTMENT</strong> | Workforce Shift & Attendance System (Dec 2026 – Dec 2031)<br>
+  Developed &amp; Designed by <strong>Sikun X17</strong>
+</footer>
+
+<!-- MODAL: ADD / EDIT EMPLOYEE -->
+<div class="modal-backdrop" id="empModal">
+  <div class="modal">
+    <div class="card-header">
+      <div class="card-title" id="empModalTitle">➕ Add New Employee</div>
+      <button class="btn btn-sm" onclick="closeModal('empModal')">✖</button>
+    </div>
+    <form id="empForm" onsubmit="saveEmployeeForm(event)">
+      <input type="hidden" id="empFormInternalId">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Employee ID</label>
+          <input type="text" id="empFormCode" required>
+        </div>
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="empFormName" required placeholder="e.g., Soubhagya Samal">
+        </div>
+        <div class="form-group">
+          <label>Designation</label>
+          <input type="text" id="empFormDesig" value="Crane Operator">
+        </div>
+        <div class="form-group">
+          <label>Department</label>
+          <input type="text" id="empFormDept" value="Crane Department">
+        </div>
+        <div class="form-group">
+          <label>Joining Date</label>
+          <input type="date" id="empFormJoinDate" value="2026-12-01">
+        </div>
+        <div class="form-group">
+          <label>Contact Number (Optional)</label>
+          <input type="tel" id="empFormPhone" placeholder="Optional">
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="empFormStatus">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn" onclick="closeModal('empModal')">Cancel</button>
+        <button type="submit" class="btn btn-accent">💾 Save Employee</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: COPY FROM SPECIFIC DATE -->
+<div class="modal-backdrop" id="copyDateModal">
+  <div class="modal">
+    <div class="card-header">
+      <div class="card-title">📆 Copy Shift Allocation From Another Date</div>
+      <button class="btn btn-sm" onclick="closeModal('copyDateModal')">✖</button>
+    </div>
+    <div class="form-group" style="margin-bottom:12px;">
+      <label>Select Source Date to Copy From:</label>
+      <input type="date" id="copySourceDateInput" min="2026-12-01" max="2031-12-31">
+    </div>
+    <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
+      This copies the shift roster from the chosen date into <strong id="copyTargetDateLabel"></strong> without altering any other dates.
+    </p>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn" onclick="closeModal('copyDateModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="executeCopyFromSpecificDate()">📋 Copy Shift Allocation</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: HALF-DAY DETAILS -->
+<div class="modal-backdrop" id="halfDayModal">
+  <div class="modal">
+    <div class="card-header">
+      <div class="card-title">🌗 Half-Day Attendance Details</div>
+      <button class="btn btn-sm" onclick="closeModal('halfDayModal')">✖</button>
+    </div>
+    <input type="hidden" id="hdEmpId">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Half-Day Session</label>
+        <select id="hdSession">
+          <option value="First-Half Present">First-Half Present</option>
+          <option value="Second-Half Present">Second-Half Present</option>
+          <option value="Half-Day Leave">Half-Day Leave</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Custom Working Hours</label>
+        <input type="number" id="hdHours" step="0.5" min="0.5" max="12" value="4">
+      </div>
+      <div class="form-group" style="grid-column: 1 / -1;">
+        <label>Half-Day Remark</label>
+        <input type="text" id="hdRemark" placeholder="Reason or shift handover note...">
+      </div>
+    </div>
+    <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px;">
+      <button type="button" class="btn" onclick="closeModal('halfDayModal')">Cancel</button>
+      <button type="button" class="btn btn-amber" onclick="saveHalfDayDetails()">💾 Save Half-Day</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast">Saved</div>
+
+<script>
+/* ============================================================================
+   RMPP EP3 – CRANE DEPARTMENT WORKFORCE & SHIFT MANAGEMENT ENGINE
+   Period: December 2026 – December 2031
+   Storage: IndexedDB (Primary Records) + localStorage (Settings & UI Prefs)
+   Developed & Designed by Sikun X17
+============================================================================ */
+
+const DB_NAME = 'RMPP_EP3_CraneDept_DB_v3';
+const DB_VERSION = 1;
+const MIN_DATE = '2026-12-01';
+const MAX_DATE = '2031-12-31';
+const SHIFTS = ['A', 'B', 'C', 'General'];
+
+const ATTENDANCE_TYPES = {
+  P:  { label: 'Present',    short: 'P',  badge: 'badge-P' },
+  A:  { label: 'Absent',     short: 'A',  badge: 'badge-A' },
+  HD: { label: 'Half Day',   short: 'HD', badge: 'badge-HD' },
+  WO: { label: 'Weekly Off', short: 'WO', badge: 'badge-WO' },
+  L:  { label: 'Leave',      short: 'L',  badge: 'badge-L' },
+  H:  { label: 'Holiday',    short: 'H',  badge: 'badge-H' }
+};
+
+const DEFAULT_SETTINGS = {
+  plantName: 'RMPP EP3',
+  deptName: 'CRANE DEPARTMENT',
+  regularDutyHours: 8,
+  shiftTimings: {
+    A: '06:00 AM – 02:00 PM',
+    B: '02:00 PM – 10:00 PM',
+    C: '10:00 PM – 06:00 AM',
+    General: '08:00 AM – 05:00 PM'
+  },
+  halfDayWeight: 0.5,
+  attDenomRule: 'allocated_minus_wo_h',
+  woRuleText: '1 Rotational Weekly Off per 6 working days',
+  absenceThreshold: 3,
+  currency: '₹',
+  otRates: {
+    'Normal OT': 150,
+    'Holiday OT': 300,
+    'Weekly Off OT': 250,
+    'Emergency OT': 220
+  }
+};
+
+const INITIAL_EMPLOYEES = [
+  { id: 'EMP-001', name: 'Soubhagya Samal',   designation: 'Crane Operator', department: 'Crane Department', joiningDate: '2026-12-01', phone: '', status: 'Active' },
+  { id: 'EMP-002', name: 'Saptasagar Nayak',  designation: 'Crane Operator', department: 'Crane Department', joiningDate: '2026-12-01', phone: '', status: 'Active' },
+  { id: 'EMP-003', name: 'Rajesh Samal',      designation: 'Crane Operator', department: 'Crane Department', joiningDate: '2026-12-01', phone: '', status: 'Active' },
+  { id: 'EMP-004', name: 'Suraj Viswakarma',  designation: 'Crane Operator', department: 'Crane Department', joiningDate: '2026-12-01', phone: '', status: 'Active' },
+  { id: 'EMP-005', name: 'Manoranjan Sahu',   designation: 'Crane Operator', department: 'Crane Department', joiningDate: '2026-12-01', phone: '', status: 'Active' },
+  { id: 'EMP-006', name: 'Sanjay Ku Mahanta', designation: 'Crane Operator', department: 'Crane Department', joiningDate: '2026-12-01', phone: '', status: 'Active' },
+  { id: 'EMP-007', name: 'Amay Ku Das',       designation: 'Crane Operator', department: 'Crane Department', joiningDate: '2026-12-01', phone: '', status: 'Active' },
+  { id: 'EMP-008', name: 'Shubham Sahoo',     designation: 'Crane Operator', department: 'Crane Department', joiningDate: '2026-12-01', phone: '', status: 'Active' },
+  { id: 'EMP-009', name: 'Sukanta Sahu',      designation: 'Crane Operator', department: 'Crane Department', joiningDate: '2026-12-01', phone: '', status: 'Active' }
+];
+
+const state = {
+  db: null,
+  activeDate: '2026-12-10',
+  activeTab: 'dashboard',
+  settings: { ...DEFAULT_SETTINGS },
+  employees: [],
+  dailyRecords: {},
+  overtime: [],
+  closedMonths: {}
+};
+
+/* ============================================================================
+   LIVE TOP CLOCK & DATE
+============================================================================ */
+function updateLiveClock() {
+  const now = new Date();
+  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const dateStr = `${days[now.getDay()]}, ${String(now.getDate()).padStart(2, '0')} ${months[now.getMonth()]} ${now.getFullYear()}`;
+  let hours = now.getHours();
+  const mins = String(now.getMinutes()).padStart(2, '0');
+  const secs = String(now.getSeconds()).padStart(2, '0');
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+  hours = hours % 12 || 12;
+  const timeStr = `${String(hours).padStart(2, '0')}:${mins}:${secs} ${ampm}`;
+  const el = document.getElementById('liveDateTimeText');
+  if (el) el.textContent = `${dateStr} • ${timeStr}`;
+}
+
+/* ============================================================================
+   INDEXEDDB & STORAGE LAYER
+============================================================================ */
+function openDatabase() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains('employees')) db.createObjectStore('employees', { keyPath: 'id' });
+      if (!db.objectStoreNames.contains('dailyRecords')) db.createObjectStore('dailyRecords', { keyPath: 'date' });
+      if (!db.objectStoreNames.contains('overtime')) {
+        const otStore = db.createObjectStore('overtime', { keyPath: 'id' });
+        otStore.createIndex('date', 'date', { unique: false });
+        otStore.createIndex('empId', 'empId', { unique: false });
+      }
+      if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' });
+    };
+    req.onsuccess = (e) => resolve(e.target.result);
+    req.onerror = (e) => reject(e.target.error);
+  });
+}
+
+function idbGetAll(storeName) {
+  return new Promise((resolve, reject) => {
+    const tx = state.db.transaction(storeName, 'readonly');
+    const req = tx.objectStore(storeName).getAll();
+    req.onsuccess = () => resolve(req.result || []);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function idbPut(storeName, item) {
+  return new Promise((resolve, reject) => {
+    const tx = state.db.transaction(storeName, 'readwrite');
+    const req = tx.objectStore(storeName).put(item);
+    req.onsuccess = () => resolve();
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function idbDelete(storeName, key) {
+  return new Promise((resolve, reject) => {
+    const tx = state.db.transaction(storeName, 'readwrite');
+    const req = tx.objectStore(storeName).delete(key);
+    req.onsuccess = () => resolve();
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function idbClear(storeName) {
+  return new Promise((resolve, reject) => {
+    const tx = state.db.transaction(storeName, 'readwrite');
+    const req = tx.objectStore(storeName).clear();
+    req.onsuccess = () => resolve();
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function loadSettingsFromLocalStorage() {
+  try {
+    const raw = localStorage.getItem('rmpp_ep3_settings_v3') || localStorage.getItem('rmpp_ep3_settings_v2');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state.settings = {
+        ...DEFAULT_SETTINGS,
+        ...parsed,
+        shiftTimings: { ...DEFAULT_SETTINGS.shiftTimings, ...(parsed.shiftTimings || {}) },
+        otRates: { ...DEFAULT_SETTINGS.otRates, ...(parsed.otRates || {}) }
+      };
+    }
+    const theme = localStorage.getItem('rmpp_ep3_theme_v3') || localStorage.getItem('rmpp_ep3_theme_v2') || 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+    document.getElementById('themeToggleBtn').textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+  } catch (err) {
+    console.warn('Settings load fallback:', err);
+  }
+}
+
+function saveSettingsToLocalStorage() {
+  localStorage.setItem('rmpp_ep3_settings_v3', JSON.stringify(state.settings));
+}
+
+async function initApp() {
+  updateLiveClock();
+  setInterval(updateLiveClock, 1000);
+
+  loadSettingsFromLocalStorage();
+  state.db = await openDatabase();
+
+  let emps = await idbGetAll('employees');
+  const initializedFlag = localStorage.getItem('rmpp_ep3_seeded_v3');
+  if (emps.length === 0 && !initializedFlag) {
+    for (const emp of INITIAL_EMPLOYEES) {
+      await idbPut('employees', emp);
+    }
+    localStorage.setItem('rmpp_ep3_seeded_v3', '1');
+    emps = await idbGetAll('employees');
+  }
+  state.employees = emps.sort((a, b) => a.id.localeCompare(b.id));
+
+  const records = await idbGetAll('dailyRecords');
+  state.dailyRecords = {};
+  records.forEach(r => { state.dailyRecords[r.date] = r; });
+
+  state.overtime = await idbGetAll('overtime');
+
+  const metas = await idbGetAll('meta');
+  const closedMeta = metas.find(m => m.key === 'closedMonths');
+  state.closedMonths = closedMeta ? (closedMeta.value || {}) : {};
+
+  const todayStr = new Date().toISOString().slice(0, 10);
+  if (todayStr >= MIN_DATE && todayStr <= MAX_DATE) {
+    state.activeDate = todayStr;
+  } else {
+    state.activeDate = '2026-12-10';
+  }
+
+  bindNavigation();
+  syncGlobalDateUI();
+  renderAll();
+}
+
+/* ============================================================================
+   DATE & HELPER UTILITIES
+============================================================================ */
+function clampDate(dateStr) {
+  if (!dateStr || dateStr < MIN_DATE) return MIN_DATE;
+  if (dateStr > MAX_DATE) return MAX_DATE;
+  return dateStr;
+}
+
+function formatDisplayDate(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  return {
+    full: `${String(d).padStart(2,'0')} ${months[m-1]} ${y}`,
+    ddmmyyyy: `${String(d).padStart(2,'0')}-${String(m).padStart(2,'0')}-${y}`,
+    dayName: days[dt.getDay()],
+    monthYear: `${months[m-1]} ${y}`,
+    ym: `${y}-${String(m).padStart(2,'0')}`
+  };
+}
+
+function addDays(dateStr, delta) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const dt = new Date(y, m - 1, d + delta);
+  const ny = dt.getFullYear();
+  const nm = String(dt.getMonth() + 1).padStart(2, '0');
+  const nd = String(dt.getDate()).padStart(2, '0');
+  return clampDate(`${ny}-${nm}-${nd}`);
+}
+
+function getEmployeeById(id) {
+  return state.employees.find(e => e.id === id);
+}
+
+function getOrCreateDailyRecord(dateStr) {
+  if (!state.dailyRecords[dateStr]) {
+    state.dailyRecords[dateStr] = {
+      date: dateStr,
+      locked: false,
+      generalRemark: '',
+      shifts: { A: [], B: [], C: [], General: [] },
+      attendance: {}
+    };
+  }
+  const rec = state.dailyRecords[dateStr];
+  rec.shifts = {
+    A: Array.isArray(rec.shifts?.A) ? rec.shifts.A : [],
+    B: Array.isArray(rec.shifts?.B) ? rec.shifts.B : [],
+    C: Array.isArray(rec.shifts?.C) ? rec.shifts.C : [],
+    General: Array.isArray(rec.shifts?.General) ? rec.shifts.General : []
+  };
+  rec.attendance = rec.attendance || {};
+  return rec;
+}
+
+async function persistDailyRecord(dateStr) {
+  const rec = getOrCreateDailyRecord(dateStr);
+  const cleanCopy = JSON.parse(JSON.stringify(rec));
+  state.dailyRecords[dateStr] = cleanCopy;
+  await idbPut('dailyRecords', cleanCopy);
+}
+
+function isMonthClosed(ym) {
+  return !!state.closedMonths[ym];
+}
+
+function isDateEditable(dateStr) {
+  const ym = dateStr.slice(0, 7);
+  if (isMonthClosed(ym)) return false;
+  const rec = state.dailyRecords[dateStr];
+  if (rec && rec.locked) return false;
+  return true;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/* ============================================================================
+   NAVIGATION & THEME
+============================================================================ */
+function bindNavigation() {
+  document.querySelectorAll('[data-tab]').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+  });
+
+  document.getElementById('globalDatePicker').addEventListener('change', (e) => {
+    setActiveDate(e.target.value);
+  });
+
+  document.getElementById('monthlyPicker').addEventListener('change', (e) => {
+    if (e.target.value) setActiveDate(`${e.target.value}-01`);
+  });
+}
+
+function switchTab(tabId) {
+  state.activeTab = tabId;
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById(`sec-${tabId}`);
+  if (target) target.classList.add('active');
+
+  document.querySelectorAll('[data-tab]').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
+  });
+
+  renderAll();
+}
+
+function setActiveDate(dateStr) {
+  state.activeDate = clampDate(dateStr);
+  syncGlobalDateUI();
+  renderAll();
+}
+
+function shiftActiveDate(delta) {
+  setActiveDate(addDays(state.activeDate, delta));
+}
+
+function shiftActiveMonth(deltaMonths) {
+  const [y, m] = state.activeDate.split('-').map(Number);
+  const dt = new Date(y, (m - 1) + deltaMonths, 1);
+  const ny = dt.getFullYear();
+  const nm = String(dt.getMonth() + 1).padStart(2, '0');
+  setActiveDate(`${ny}-${nm}-01`);
+}
+
+function jumpToDefaultDate() {
+  const todayStr = new Date().toISOString().slice(0, 10);
+  if (todayStr >= MIN_DATE && todayStr <= MAX_DATE) {
+    setActiveDate(todayStr);
+  } else {
+    setActiveDate('2026-12-10');
+    showToast('System window is Dec 2026 – Dec 2031 (Jumped to 10 Dec 2026)');
+  }
+}
+
+function syncGlobalDateUI() {
+  const info = formatDisplayDate(state.activeDate);
+  document.getElementById('hdrPlantBadge').textContent = state.settings.plantName;
+  document.getElementById('hdrDeptTitle').textContent = state.settings.deptName;
+  document.getElementById('hdrDateInfo').textContent = `Selected: ${info.full} (${info.dayName}) • ${info.monthYear}`;
+  document.getElementById('globalDatePicker').value = state.activeDate;
+  document.getElementById('monthlyPicker').value = info.ym;
+}
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('rmpp_ep3_theme_v3', next);
+  document.getElementById('themeToggleBtn').textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
+}
+
+/* ============================================================================
+   CORE RENDER DISPATCHER
+============================================================================ */
+function renderAll() {
+  syncGlobalDateUI();
+  renderDashboard();
+  renderAllocationSection();
+  renderAttendanceSection();
+  renderOvertimeSection();
+  renderMonthlySection();
+  renderShiftwiseHistory();
+  renderCalendarView();
+  renderEmployeesTable();
+  renderSettingsForm();
+  if (state.activeTab === 'reports') {
+    generateWaPreview('daily');
+  }
+}
+
+/* ============================================================================
+   1. DASHBOARD RENDERING
+============================================================================ */
+function renderDashboard() {
+  const dInfo = formatDisplayDate(state.activeDate);
+  const rec = getOrCreateDailyRecord(state.activeDate);
+  const activeEmps = state.employees.filter(e => e.status === 'Active');
+
+  const allocatedIds = new Set();
+  SHIFTS.forEach(s => rec.shifts[s].forEach(id => allocatedIds.add(id)));
+
+  let pCount = 0, aCount = 0, hdCount = 0, woCount = 0, lCount = 0, hCount = 0;
+  const unmarkedIds = [];
+  allocatedIds.forEach(id => {
+    const st = rec.attendance[id]?.status;
+    if (st === 'P') pCount++;
+    else if (st === 'A') aCount++;
+    else if (st === 'HD') hdCount++;
+    else if (st === 'WO') woCount++;
+    else if (st === 'L') lCount++;
+    else if (st === 'H') hCount++;
+    else unmarkedIds.push(id);
+  });
+
+  const unallocatedActive = activeEmps.filter(e => !allocatedIds.has(e.id));
+
+  const dayOtEntries = state.overtime.filter(o => o.date === state.activeDate && o.status !== 'Rejected');
+  const dayOtEmps = new Set(dayOtEntries.map(o => o.empId)).size;
+  const dayOtHours = dayOtEntries.reduce((sum, o) => sum + Number(o.hours || 0), 0);
+
+  const monthStats = computeMonthlySummary(dInfo.ym);
+  const deptAvgAtt = monthStats.deptSummary.avgAttendancePct;
+
+  const alertsHtml = [];
+  if (isMonthClosed(dInfo.ym)) {
+    alertsHtml.push(`<div class="alert alert-danger"><span>🔒 <strong>${dInfo.monthYear}</strong> is currently CLOSED. Reopen in Monthly Summary to edit records.</span></div>`);
+  } else if (rec.locked) {
+    alertsHtml.push(`<div class="alert alert-warn"><span>🔒 Attendance for <strong>${dInfo.full}</strong> is locked.</span></div>`);
+  }
+  document.getElementById('dashAlerts').innerHTML = alertsHtml.join('');
+
+  document.getElementById('dashJumpChips').innerHTML = `
+    <button class="jump-chip" onclick="switchTab('allocation')">
+      👷 Unallocated Staff: <strong>${unallocatedActive.length}</strong> →
+    </button>
+    <button class="jump-chip" onclick="switchTab('attendance')">
+      ⏳ Unmarked Attendance: <strong>${unmarkedIds.length}</strong> →
+    </button>
+    <button class="jump-chip" onclick="switchTab('calendar')">
+      🗓️ Calendar (${dInfo.monthYear}) →
+    </button>
+  `;
+
+  document.getElementById('dashKpiGrid').innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">Registered Staff</div>
+      <div class="kpi-value">${state.employees.length}</div>
+      <div class="kpi-sub">${activeEmps.length} Active / ${state.employees.length - activeEmps.length} Inactive</div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">Allocated (${dInfo.ddmmyyyy})</div>
+      <div class="kpi-value">${allocatedIds.size}</div>
+      <div class="kpi-sub">${unallocatedActive.length} Unallocated</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Present (P)</div>
+      <div class="kpi-value">${pCount}</div>
+      <div class="kpi-sub">Full shift duty</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-label">Absent (A)</div>
+      <div class="kpi-value">${aCount}</div>
+      <div class="kpi-sub">Allocated absent</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">Half Day (HD)</div>
+      <div class="kpi-value">${hdCount}</div>
+      <div class="kpi-sub">Credit: ${state.settings.halfDayWeight} day</div>
+    </div>
+    <div class="kpi-card purple">
+      <div class="kpi-label">Weekly Off (WO)</div>
+      <div class="kpi-value">${woCount}</div>
+      <div class="kpi-sub">Leave (L): ${lCount} • Hol (H): ${hCount}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">OT Today</div>
+      <div class="kpi-value">${dayOtEmps} <span style="font-size:15px; font-weight:600;">(${dayOtHours.toFixed(1)}h)</span></div>
+      <div class="kpi-sub">Month OT: ${monthStats.deptSummary.totalOtHours.toFixed(1)} hrs</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Monthly Att %</div>
+      <div class="kpi-value">${deptAvgAtt.toFixed(1)}%</div>
+      <div class="kpi-sub">${dInfo.monthYear}</div>
+    </div>
+  `;
+
+  const monthOts = state.overtime.filter(o => o.date.startsWith(dInfo.ym) && o.status !== 'Rejected');
+  const cur = state.settings.currency;
+  const catTotals = {};
+  ['Normal OT', 'Holiday OT', 'Weekly Off OT', 'Emergency OT'].forEach(cat => {
+    const hrs = monthOts.filter(o => o.category === cat).reduce((s, o) => s + Number(o.hours || 0), 0);
+    const pay = hrs * Number(state.settings.otRates[cat] || 0);
+    catTotals[cat] = { hrs, pay };
+  });
+  const totalMonthPay = Object.values(catTotals).reduce((s, x) => s + x.pay, 0);
+
+  document.getElementById('dashOtCostCard').innerHTML = `
+    <div class="card-header" style="margin-bottom:10px; padding-bottom:8px;">
+      <div>
+        <div class="card-title">💰 Monthly Overtime Hours & Estimated Pay (${dInfo.monthYear})</div>
+        <div class="card-subtitle">Calculated from configured category rates (excludes Rejected entries)</div>
+      </div>
+      <span class="badge badge-P" style="font-size:12px; padding:5px 10px;">Est. Total: ${cur}${totalMonthPay.toFixed(0)}</span>
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:10px;">
+      ${Object.entries(catTotals).map(([cat, info]) => `
+        <div style="padding:10px; border:1px solid var(--border-light); border-radius:10px; background:var(--bg-subtle);">
+          <div style="font-size:11px; font-weight:700; color:var(--text-muted);">${escapeHtml(cat)}</div>
+          <div style="font-size:16px; font-weight:800; margin-top:2px;">${info.hrs.toFixed(1)} hrs</div>
+          <div style="font-size:11px; color:var(--accent); font-weight:700;">${cur}${info.pay.toFixed(0)} (@${cur}${state.settings.otRates[cat]}/h)</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  document.getElementById('dashQuickAttSubtitle').textContent = `${dInfo.full} (${dInfo.dayName}) • Tap P, A, HD, WO, L, or H`;
+  const editable = isDateEditable(state.activeDate);
+  const allocRows = [];
+  SHIFTS.forEach(sh => rec.shifts[sh].forEach(empId => allocRows.push({ sh, empId, emp: getEmployeeById(empId) })));
+
+  if (allocRows.length === 0) {
+    document.getElementById('dashQuickAttendanceWrap').innerHTML = `
+      <div style="padding:18px; text-align:center;">
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:8px;">No shifts allocated for ${dInfo.full} yet.</p>
+        <button class="btn btn-sm btn-primary" onclick="switchTab('allocation')">➕ Allocate Shifts Now</button>
+      </div>
+    `;
+  } else {
+    let qHtml = `<table><thead><tr><th>Shift</th><th>Employee</th><th>Quick Mark</th><th>Current</th></tr></thead><tbody>`;
+    allocRows.forEach(r => {
+      const curSt = rec.attendance[r.empId]?.status || '';
+      const btns = Object.keys(ATTENDANCE_TYPES).map(code =>
+        `<button type="button" class="st-btn ${curSt === code ? 'active-' + code : ''}" ${!editable ? 'disabled' : ''} onclick="setEmployeeAttendance('${r.empId}', '${code}')">${code}</button>`
+      ).join('');
+      qHtml += `<tr>
+        <td><span class="badge badge-neutral">${r.sh === 'General' ? 'Gen' : r.sh}</span></td>
+        <td><strong>${escapeHtml(r.emp ? r.emp.name : r.empId)}</strong></td>
+        <td><div class="status-group">${btns}</div></td>
+        <td>${curSt ? `<span class="badge ${ATTENDANCE_TYPES[curSt].badge}">${ATTENDANCE_TYPES[curSt].label}</span>` : '<span style="color:var(--text-light); font-size:11px;">—</span>'}</td>
+      </tr>`;
+    });
+    qHtml += '</tbody></table>';
+    document.getElementById('dashQuickAttendanceWrap').innerHTML = qHtml;
+  }
+
+  document.getElementById('dashSelectedDateLabel').textContent = `${dInfo.full} (${dInfo.dayName})`;
+  let shiftSnapHtml = '<div style="display:flex; flex-direction:column; gap:8px;">';
+  SHIFTS.forEach(sh => {
+    const empIds = rec.shifts[sh];
+    const names = empIds.map(id => {
+      const emp = getEmployeeById(id);
+      const st = rec.attendance[id]?.status;
+      const badge = st ? `<span class="badge ${ATTENDANCE_TYPES[st].badge}">${st}</span>` : `<span class="badge badge-neutral">Pending</span>`;
+      return `<span style="display:inline-flex; align-items:center; gap:4px; background:var(--bg-subtle); padding:3px 7px; border-radius:6px; border:1px solid var(--border-light); font-size:12px;">${escapeHtml(emp ? emp.name : id)} ${badge}</span>`;
+    }).join(' ');
+
+    shiftSnapHtml += `
+      <div style="padding:8px 10px; border:1px solid var(--border-light); border-radius:10px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+          <strong>${sh === 'General' ? 'General Shift' : sh + ' Shift'} <span style="font-weight:400; font-size:11px; color:var(--text-muted);">(${state.settings.shiftTimings[sh]})</span></strong>
+          <span class="badge badge-neutral">${empIds.length} Staff</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:5px;">${names || '<span style="font-size:12px; color:var(--text-light);">No staff assigned</span>'}</div>
+      </div>
+    `;
+  });
+  shiftSnapHtml += '</div>';
+  document.getElementById('dashShiftBreakdown').innerHTML = shiftSnapHtml;
+
+  document.getElementById('dashMonthLabel').textContent = `${dInfo.monthYear}`;
+  const chartRows = monthStats.rows.map(r => {
+    const color = r.attPct >= 85 ? 'var(--green)' : (r.attPct >= 65 ? 'var(--amber)' : 'var(--red)');
+    return `
+      <div class="bar-row">
+        <div style="font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${escapeHtml(r.emp.name)}">${escapeHtml(r.emp.name)}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, r.attPct)}%; background:${color};"></div></div>
+        <div style="text-align:right; font-weight:700;">${r.attPct.toFixed(0)}% <span style="font-weight:400; color:var(--text-muted);">(${r.otHours}h)</span></div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('dashMonthlyCharts').innerHTML = `<div class="chart-bars">${chartRows || '<p style="color:var(--text-muted);">No employees registered.</p>'}</div>`;
+
+  let weekHtml = `<table><thead><tr>
+    <th>Date</th><th>Day</th><th>A</th><th>B</th><th>C</th><th>Gen</th><th>P / A / HD / WO / L</th><th>OT Hrs</th><th>Status</th>
+  </tr></thead><tbody>`;
+  for (let offset = -3; offset <= 3; offset++) {
+    const dtStr = addDays(state.activeDate, offset);
+    const info = formatDisplayDate(dtStr);
+    const r = getOrCreateDailyRecord(dtStr);
+    let p=0, a=0, hd=0, wo=0, l=0, totalAlloc=0;
+    SHIFTS.forEach(s => r.shifts[s].forEach(id => {
+      totalAlloc++;
+      const st = r.attendance[id]?.status;
+      if (st==='P') p++; else if (st==='A') a++; else if (st==='HD') hd++; else if (st==='WO') wo++; else if (st==='L') l++;
+    }));
+    const otH = state.overtime.filter(o => o.date === dtStr && o.status !== 'Rejected').reduce((s, o) => s + Number(o.hours||0), 0);
+    const isCurrent = dtStr === state.activeDate;
+    weekHtml += `<tr style="${isCurrent ? 'outline:2px solid var(--accent);' : ''}">
+      <td><a href="#" onclick="setActiveDate('${dtStr}'); return false;" style="font-weight:700; color:var(--accent);">${info.ddmmyyyy}</a></td>
+      <td>${info.dayName.slice(0,3)}</td>
+      <td>${r.shifts.A.length}</td>
+      <td>${r.shifts.B.length}</td>
+      <td>${r.shifts.C.length}</td>
+      <td>${r.shifts.General.length}</td>
+      <td><strong>${p}</strong> / <span style="color:var(--red);">${a}</span> / <span style="color:var(--amber);">${hd}</span> / <span style="color:var(--purple);">${wo}</span> / <span style="color:var(--blue);">${l}</span></td>
+      <td>${otH.toFixed(1)}h</td>
+      <td>${r.locked ? '🔒 Locked' : (totalAlloc > 0 ? '✅ Active' : '⚪ Empty')}</td>
+    </tr>`;
+  }
+  weekHtml += '</tbody></table>';
+  document.getElementById('dashWeeklyTable').innerHTML = weekHtml;
+}
+
+/* ============================================================================
+   3. DATE-WISE DAILY SHIFT ALLOCATION & ROTATION PRESET
+============================================================================ */
+function renderAllocationSection() {
+  const dInfo = formatDisplayDate(state.activeDate);
+  const rec = getOrCreateDailyRecord(state.activeDate);
+  const editable = isDateEditable(state.activeDate);
+  const activeEmps = state.employees.filter(e => e.status === 'Active');
+
+  document.getElementById('allocDateSubtitle').textContent = `Independent Shift Roster for ${dInfo.full} (${dInfo.dayName})`;
+  document.getElementById('unallocDateLabel').textContent = dInfo.full;
+
+  const allocatedMap = {};
+  SHIFTS.forEach(s => {
+    rec.shifts[s].forEach(id => { allocatedMap[id] = s; });
+  });
+
+  const select = document.getElementById('allocEmpSelect');
+  const unallocatedEmps = activeEmps.filter(e => !allocatedMap[e.id]);
+  select.innerHTML = `<option value="">-- Select Employee (${unallocatedEmps.length} available) --</option>` +
+    unallocatedEmps.map(e => `<option value="${e.id}">${escapeHtml(e.name)} (${e.id})</option>`).join('');
+
+  const totalActive = activeEmps.length;
+  const totalAllocated = Object.keys(allocatedMap).length;
+  document.getElementById('allocCompletionBanner').innerHTML = `
+    <div class="alert ${totalAllocated === totalActive && totalActive > 0 ? 'alert-success' : 'alert-info'}">
+      <span>📊 Allocation Progress: <strong>${totalAllocated} of ${totalActive}</strong> active employees assigned for <strong>${dInfo.full}</strong>.</span>
+      <span>${!editable ? '🔒 Date/Month Locked' : '✏️ Editable'}</span>
+    </div>
+  `;
+
+  const board = document.getElementById('shiftBoard');
+  board.innerHTML = SHIFTS.map(sh => {
+    const ids = rec.shifts[sh];
+    const cardsHtml = ids.map((id, idx) => {
+      const emp = getEmployeeById(id);
+      const name = emp ? emp.name : id;
+      const moveButtons = editable ? SHIFTS.filter(x => x !== sh).map(targetSh =>
+        `<button class="btn btn-sm" style="padding:2px 5px; font-size:10px; min-height:22px;" title="Move to ${targetSh}" onclick="moveEmployeeShift('${id}', '${targetSh}')">${targetSh === 'General' ? 'G' : targetSh}</button>`
+      ).join('') : '';
+
+      return `
+        <div class="alloc-chip" draggable="${editable}" ondragstart="onDragStartEmp(event, '${id}')">
+          <div class="alloc-chip-info">
+            <span class="alloc-chip-name">${idx + 1}. ${escapeHtml(name)}</span>
+            <span class="alloc-chip-id">${id}</span>
+          </div>
+          <div class="alloc-chip-actions">
+            ${moveButtons}
+            ${editable ? `<button class="btn btn-sm btn-red" style="padding:2px 6px; min-height:22px;" title="Remove from shift" onclick="removeEmployeeFromShift('${id}')">✖</button>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="shift-col" ondragover="onDragOverShift(event)" ondragleave="onDragLeaveShift(event)" ondrop="onDropEmpToShift(event, '${sh}')">
+        <div class="shift-col-head shift-${sh}">
+          <div>
+            <div class="shift-col-title">${sh === 'General' ? 'General Shift' : sh + ' Shift'}</div>
+            <div class="shift-col-time">${state.settings.shiftTimings[sh]}</div>
+          </div>
+          <span class="badge" style="background:rgba(255,255,255,0.2); color:#fff;">${ids.length}</span>
+        </div>
+        <div class="shift-col-body">
+          ${cardsHtml || '<div style="text-align:center; color:var(--text-light); font-size:12px; padding:24px 8px;">Drop employee here or select above</div>'}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('unallocCount').textContent = unallocatedEmps.length;
+  document.getElementById('unassignedPool').innerHTML = unallocatedEmps.map(emp => `
+    <div class="pool-chip" draggable="${editable}" ondragstart="onDragStartEmp(event, '${emp.id}')">
+      <span>${escapeHtml(emp.name)}</span>
+      ${editable ? `
+        <button class="btn btn-sm" style="padding:1px 6px; min-height:22px; font-size:11px;" onclick="assignEmployeeToShift('${emp.id}', 'A')">+A</button>
+        <button class="btn btn-sm" style="padding:1px 6px; min-height:22px; font-size:11px;" onclick="assignEmployeeToShift('${emp.id}', 'B')">+B</button>
+        <button class="btn btn-sm" style="padding:1px 6px; min-height:22px; font-size:11px;" onclick="assignEmployeeToShift('${emp.id}', 'C')">+C</button>
+        <button class="btn btn-sm" style="padding:1px 6px; min-height:22px; font-size:11px;" onclick="assignEmployeeToShift('${emp.id}', 'General')">+G</button>
+      ` : ''}
+    </div>
+  `).join('') || '<span style="font-size:12px; color:var(--green); font-weight:600;">All active employees have been allocated for this date!</span>';
+
+  let tbl = `<table><thead><tr>
+    <th>Shift</th><th>Timing</th><th>Allocated Count</th><th>Assigned Employees</th>
+  </tr></thead><tbody>`;
+  SHIFTS.forEach(sh => {
+    const names = rec.shifts[sh].map((id, i) => `${i+1}. ${escapeHtml(getEmployeeById(id)?.name || id)}`).join(', ');
+    tbl += `<tr>
+      <td><strong>${sh === 'General' ? 'General Shift' : sh + ' Shift'}</strong></td>
+      <td>${escapeHtml(state.settings.shiftTimings[sh])}</td>
+      <td><strong>${rec.shifts[sh].length}</strong></td>
+      <td>${names || '<span style="color:var(--text-light);">— None —</span>'}</td>
+    </tr>`;
+  });
+  tbl += '</tbody></table>';
+  document.getElementById('allocSummaryTable').innerHTML = tbl;
+}
+
+let draggedEmpId = null;
+function onDragStartEmp(e, empId) {
+  draggedEmpId = empId;
+  e.dataTransfer.setData('text/plain', empId);
+}
+function onDragOverShift(e) {
+  e.preventDefault();
+  e.currentTarget.classList.add('drag-over');
+}
+function onDragLeaveShift(e) {
+  e.currentTarget.classList.remove('drag-over');
+}
+async function onDropEmpToShift(e, targetShift) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  const empId = e.dataTransfer.getData('text/plain') || draggedEmpId;
+  if (empId) await assignEmployeeToShift(empId, targetShift);
+}
+
+async function addEmployeeToShiftFromSelect() {
+  const empId = document.getElementById('allocEmpSelect').value;
+  const shift = document.getElementById('allocShiftSelect').value;
+  if (!empId) {
+    showToast('Please select an employee first');
+    return;
+  }
+  await assignEmployeeToShift(empId, shift);
+}
+
+async function assignEmployeeToShift(empId, targetShift) {
+  if (!isDateEditable(state.activeDate)) {
+    showToast('This date or month is locked!');
+    return;
+  }
+  const rec = getOrCreateDailyRecord(state.activeDate);
+  let previousShift = null;
+  SHIFTS.forEach(s => {
+    if (rec.shifts[s].includes(empId)) {
+      previousShift = s;
+      rec.shifts[s] = rec.shifts[s].filter(id => id !== empId);
+    }
+  });
+  rec.shifts[targetShift].push(empId);
+  await persistDailyRecord(state.activeDate);
+  renderAll();
+  const empName = getEmployeeById(empId)?.name || empId;
+  showToast(previousShift && previousShift !== targetShift
+    ? `Moved ${empName} from ${previousShift} to ${targetShift} Shift`
+    : `Assigned ${empName} to ${targetShift} Shift`);
+}
+
+async function moveEmployeeShift(empId, targetShift) {
+  await assignEmployeeToShift(empId, targetShift);
+}
+
+async function removeEmployeeFromShift(empId) {
+  if (!isDateEditable(state.activeDate)) {
+    showToast('This date or month is locked!');
+    return;
+  }
+  const rec = getOrCreateDailyRecord(state.activeDate);
+  SHIFTS.forEach(s => {
+    rec.shifts[s] = rec.shifts[s].filter(id => id !== empId);
+  });
+  delete rec.attendance[empId];
+  await persistDailyRecord(state.activeDate);
+  renderAll();
+  showToast('Removed from shift allocation');
+}
+
+async function assignRemainingToGeneral() {
+  if (!isDateEditable(state.activeDate)) {
+    showToast('This date or month is locked!');
+    return;
+  }
+  const rec = getOrCreateDailyRecord(state.activeDate);
+  const allocated = new Set();
+  SHIFTS.forEach(s => rec.shifts[s].forEach(id => allocated.add(id)));
+  const activeEmps = state.employees.filter(e => e.status === 'Active');
+
+  let added = 0;
+  activeEmps.forEach(emp => {
+    if (!allocated.has(emp.id)) {
+      rec.shifts.General.push(emp.id);
+      added++;
+    }
+  });
+  await persistDailyRecord(state.activeDate);
+  renderAll();
+  showToast(added > 0 ? `Assigned ${added} remaining employee(s) to General Shift` : 'All active employees already allocated');
+}
+
+async function copyPreviousDayAllocation() {
+  if (!isDateEditable(state.activeDate)) {
+    showToast('This date or month is locked!');
+    return;
+  }
+  const prevDate = addDays(state.activeDate, -1);
+  if (prevDate === state.activeDate) {
+    showToast('No previous date available before Dec 1, 2026');
+    return;
+  }
+  await copyAllocationBetweenDates(prevDate, state.activeDate);
+}
+
+async function rotateShiftsFromPreviousDay() {
+  if (!isDateEditable(state.activeDate)) {
+    showToast('This date or month is locked!');
+    return;
+  }
+  const prevDate = addDays(state.activeDate, -1);
+  const srcRec = state.dailyRecords[prevDate];
+  if (!srcRec || SHIFTS.every(s => (srcRec.shifts[s] || []).length === 0)) {
+    showToast(`No shift allocation found on ${formatDisplayDate(prevDate).ddmmyyyy} to rotate`);
+    return;
+  }
+  const targetRec = getOrCreateDailyRecord(state.activeDate);
+  const activeIds = new Set(state.employees.filter(e => e.status === 'Active').map(e => e.id));
+
+  targetRec.shifts.B = (srcRec.shifts.A || []).filter(id => activeIds.has(id));
+  targetRec.shifts.C = (srcRec.shifts.B || []).filter(id => activeIds.has(id));
+  targetRec.shifts.General = (srcRec.shifts.C || []).filter(id => activeIds.has(id));
+  targetRec.shifts.A = (srcRec.shifts.General || []).filter(id => activeIds.has(id));
+
+  await persistDailyRecord(state.activeDate);
+  renderAll();
+  showToast(`Rotated shifts from ${formatDisplayDate(prevDate).ddmmyyyy} (A→B→C→G→A)`);
+}
+
+function openCopyFromDateModal() {
+  document.getElementById('copyTargetDateLabel').textContent = formatDisplayDate(state.activeDate).full;
+  document.getElementById('copySourceDateInput').value = addDays(state.activeDate, -1);
+  document.getElementById('copyDateModal').classList.add('open');
+}
+
+async function executeCopyFromSpecificDate() {
+  const srcDate = document.getElementById('copySourceDateInput').value;
+  if (!srcDate) return;
+  closeModal('copyDateModal');
+  await copyAllocationBetweenDates(srcDate, state.activeDate);
+}
+
+async function copyAllocationBetweenDates(srcDate, targetDate) {
+  if (!isDateEditable(targetDate)) {
+    showToast('Target date is locked!');
+    return;
+  }
+  const srcRec = state.dailyRecords[srcDate];
+  if (!srcRec || SHIFTS.every(s => (srcRec.shifts[s] || []).length === 0)) {
+    showToast(`No shift allocation found on ${formatDisplayDate(srcDate).full}`);
+    return;
+  }
+  const targetRec = getOrCreateDailyRecord(targetDate);
+  const hasExisting = SHIFTS.some(s => targetRec.shifts[s].length > 0);
+  if (hasExisting && !confirm(`Replace existing shift allocation on ${formatDisplayDate(targetDate).full} with ${formatDisplayDate(srcDate).full}?`)) {
+    return;
+  }
+  const activeIds = new Set(state.employees.filter(e => e.status === 'Active').map(e => e.id));
+  SHIFTS.forEach(s => {
+    targetRec.shifts[s] = (srcRec.shifts[s] || []).filter(id => activeIds.has(id));
+  });
+  await persistDailyRecord(targetDate);
+  renderAll();
+  showToast(`Copied shift allocation from ${formatDisplayDate(srcDate).ddmmyyyy}`);
+}
+
+async function clearDateAllocation() {
+  if (!isDateEditable(state.activeDate)) {
+    showToast('This date or month is locked!');
+    return;
+  }
+  if (!confirm(`Clear all shift allocations and attendance for ${formatDisplayDate(state.activeDate).full}?`)) return;
+  const rec = getOrCreateDailyRecord(state.activeDate);
+  rec.shifts = { A: [], B: [], C: [], General: [] };
+  rec.attendance = {};
+  await persistDailyRecord(state.activeDate);
+  renderAll();
+  showToast('Date allocation cleared');
+}
+
+/* ============================================================================
+   4 & 5. DAILY ATTENDANCE & HALF-DAY MANAGEMENT
+============================================================================ */
+function renderAttendanceSection() {
+  const dInfo = formatDisplayDate(state.activeDate);
+  const rec = getOrCreateDailyRecord(state.activeDate);
+  const editable = isDateEditable(state.activeDate);
+
+  document.getElementById('attDateSubtitle').textContent = `${dInfo.full} (${dInfo.dayName}) • P=Present, A=Absent, HD=Half Day, WO=Weekly Off, L=Leave, H=Holiday`;
+  document.getElementById('dailyGeneralRemark').value = rec.generalRemark || '';
+  document.getElementById('dailyGeneralRemark').disabled = !editable;
+
+  document.getElementById('btnLockDate').textContent = rec.locked ? '🔓 Unlock Date' : '🔒 Lock Date';
+
+  let lockBanner = '';
+  if (isMonthClosed(dInfo.ym)) {
+    lockBanner = `<div class="alert alert-danger"><span>🔒 Month <strong>${dInfo.monthYear}</strong> is closed. Reopen in Monthly Summary to edit.</span></div>`;
+  } else if (rec.locked) {
+    lockBanner = `<div class="alert alert-warn"><span>🔒 This date is locked. Click "Unlock Date" to modify.</span></div>`;
+  }
+  document.getElementById('attLockBanner').innerHTML = lockBanner;
+
+  let rows = [];
+  SHIFTS.forEach(sh => {
+    rec.shifts[sh].forEach(empId => {
+      rows.push({ shift: sh, empId, emp: getEmployeeById(empId) });
+    });
+  });
+
+  if (rows.length === 0) {
+    document.getElementById('attendanceTableWrap').innerHTML = `
+      <div style="padding:24px; text-align:center;">
+        <p style="font-weight:700; margin-bottom:8px;">No employees are allocated to any shift on ${dInfo.full}.</p>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Unallocated employees are never automatically marked absent.</p>
+        <button class="btn btn-primary" onclick="switchTab('allocation')">Go to Daily Shift Allocation</button>
+      </div>
+    `;
+    return;
+  }
+
+  const statuses = Object.keys(ATTENDANCE_TYPES);
+  let html = `<table><thead><tr>
+    <th>#</th><th>Shift</th><th>Employee</th><th>Attendance (P / A / HD / WO / L / H)</th><th>Details</th><th>Remark</th>
+  </tr></thead><tbody>`;
+
+  rows.forEach((row, idx) => {
+    const att = rec.attendance[row.empId] || { status: '', remark: '', hdSession: '', hdHours: '' };
+    const statusBtns = statuses.map(code => {
+      const activeCls = att.status === code ? `active-${code}` : '';
+      return `<button type="button" class="st-btn ${activeCls}" ${!editable ? 'disabled' : ''} title="${ATTENDANCE_TYPES[code].label}" onclick="setEmployeeAttendance('${row.empId}', '${code}')">${code}</button>`;
+    }).join('');
+
+    const hdDetailBtn = att.status === 'HD'
+      ? `<button class="btn btn-sm btn-amber" ${!editable ? 'disabled' : ''} onclick="openHalfDayModal('${row.empId}')">🌗 ${escapeHtml(att.hdSession || 'Configure HD')} (${att.hdHours || (state.settings.regularDutyHours/2)}h)</button>`
+      : (att.status ? `<span class="badge ${ATTENDANCE_TYPES[att.status].badge}">${ATTENDANCE_TYPES[att.status].label}</span>` : '<span style="color:var(--text-light); font-size:12px;">Not Marked</span>');
+
+    html += `<tr>
+      <td>${idx + 1}</td>
+      <td><span class="badge badge-neutral">${row.shift === 'General' ? 'General' : row.shift + ' Shift'}</span></td>
+      <td><strong>${escapeHtml(row.emp ? row.emp.name : row.empId)}</strong><br><span style="font-size:11px; color:var(--text-muted);">${row.empId}</span></td>
+      <td><div class="status-group">${statusBtns}</div></td>
+      <td>${hdDetailBtn}</td>
+      <td><input type="text" value="${escapeHtml(att.remark || '')}" ${!editable ? 'disabled' : ''} placeholder="Remark..." style="width:100%; min-width:130px; min-height:32px; padding:4px 8px;" onchange="setEmployeeAttendanceRemark('${row.empId}', this.value)"></td>
+    </tr>`;
+  });
+
+  html += '</tbody></table>';
+  document.getElementById('attendanceTableWrap').innerHTML = html;
+}
+
+async function setEmployeeAttendance(empId, statusCode) {
+  if (!isDateEditable(state.activeDate)) {
+    showToast('Date or month is locked!');
+    return;
+  }
+  const rec = getOrCreateDailyRecord(state.activeDate);
+  const existing = rec.attendance[empId] || { status: '', remark: '', hdSession: '', hdHours: '' };
+  existing.status = statusCode;
+  if (statusCode === 'HD' && !existing.hdSession) {
+    existing.hdSession = 'First-Half Present';
+    existing.hdHours = state.settings.regularDutyHours / 2;
+  }
+  rec.attendance[empId] = existing;
+  await persistDailyRecord(state.activeDate);
+  renderAll();
+
+  if (statusCode === 'HD') openHalfDayModal(empId);
+}
+
+async function setEmployeeAttendanceRemark(empId, remarkText) {
+  if (!isDateEditable(state.activeDate)) return;
+  const rec = getOrCreateDailyRecord(state.activeDate);
+  if (!rec.attendance[empId]) rec.attendance[empId] = { status: '', remark: '' };
+  rec.attendance[empId].remark = remarkText;
+  await persistDailyRecord(state.activeDate);
+  showToast('Remark saved');
+}
+
+async function bulkAttendance(statusCode) {
+  if (!isDateEditable(state.activeDate)) {
+    showToast('Date or month is locked!');
+    return;
+  }
+  const rec = getOrCreateDailyRecord(state.activeDate);
+  const allocatedIds = [];
+  SHIFTS.forEach(s => rec.shifts[s].forEach(id => allocatedIds.push(id)));
+  if (allocatedIds.length === 0) {
+    showToast('No allocated employees on this date');
+    return;
+  }
+  if (statusCode === '' && !confirm('Clear all attendance markings for this date?')) return;
+
+  allocatedIds.forEach(id => {
+    if (statusCode === '') {
+      delete rec.attendance[id];
+    } else {
+      const prev = rec.attendance[id] || {};
+      rec.attendance[id] = { ...prev, status: statusCode };
+    }
+  });
+  await persistDailyRecord(state.activeDate);
+  renderAll();
+  showToast(statusCode ? `Marked all allocated staff as ${ATTENDANCE_TYPES[statusCode].label}` : 'Cleared attendance');
+}
+
+async function saveDailyAttendanceExplicit() {
+  if (!isDateEditable(state.activeDate)) {
+    showToast('Date or month is locked!');
+    return;
+  }
+  const rec = getOrCreateDailyRecord(state.activeDate);
+  rec.generalRemark = document.getElementById('dailyGeneralRemark').value.trim();
+  await persistDailyRecord(state.activeDate);
+  renderAll();
+  showToast(`Saved Daily Attendance for ${formatDisplayDate(state.activeDate).full}`);
+}
+
+async function toggleDateLock() {
+  if (isMonthClosed(state.activeDate.slice(0, 7))) {
+    showToast('Cannot unlock date while entire month is closed');
+    return;
+  }
+  const rec = getOrCreateDailyRecord(state.activeDate);
+  rec.locked = !rec.locked;
+  await persistDailyRecord(state.activeDate);
+  renderAll();
+  showToast(rec.locked ? 'Date attendance locked' : 'Date attendance unlocked');
+}
+
+function openHalfDayModal(empId) {
+  const rec = getOrCreateDailyRecord(state.activeDate);
+  const att = rec.attendance[empId] || {};
+  document.getElementById('hdEmpId').value = empId;
+  document.getElementById('hdSession').value = att.hdSession || 'First-Half Present';
+  document.getElementById('hdHours').value = att.hdHours || (state.settings.regularDutyHours / 2);
+  document.getElementById('hdRemark').value = att.remark || '';
+  document.getElementById('halfDayModal').classList.add('open');
+}
+
+async function saveHalfDayDetails() {
+  const empId = document.getElementById('hdEmpId').value;
+  const rec = getOrCreateDailyRecord(state.activeDate);
+  rec.attendance[empId] = {
+    ...(rec.attendance[empId] || {}),
+    status: 'HD',
+    hdSession: document.getElementById('hdSession').value,
+    hdHours: Number(document.getElementById('hdHours').value) || (state.settings.regularDutyHours / 2),
+    remark: document.getElementById('hdRemark').value.trim()
+  };
+  await persistDailyRecord(state.activeDate);
+  closeModal('halfDayModal');
+  renderAll();
+  showToast('Half-day details updated');
+}
+
+/* ============================================================================
+   6. OVERTIME MANAGEMENT
+============================================================================ */
+function renderOvertimeSection() {
+  const otEmpSel = document.getElementById('otEmpId');
+  const currentVal = otEmpSel.value;
+  otEmpSel.innerHTML = state.employees.map(e =>
+    `<option value="${e.id}">${escapeHtml(e.name)} (${e.id})</option>`
+  ).join('');
+  if (currentVal) otEmpSel.value = currentVal;
+
+  const otDateInput = document.getElementById('otDate');
+  if (!document.getElementById('otEditId').value) {
+    otDateInput.value = state.activeDate;
+    document.getElementById('otRegHours').value = state.settings.regularDutyHours;
+  }
+  updateOtPayPreview();
+
+  const scope = document.getElementById('otFilterScope').value;
+  const search = document.getElementById('otSearchInput').value.trim().toLowerCase();
+  const ym = state.activeDate.slice(0, 7);
+
+  let filtered = state.overtime.filter(o => {
+    if (scope === 'month' && !o.date.startsWith(ym)) return false;
+    if (scope === 'date' && o.date !== state.activeDate) return false;
+    if (search) {
+      const empName = (getEmployeeById(o.empId)?.name || o.empId).toLowerCase();
+      const reason = (o.reason || '').toLowerCase();
+      if (!empName.includes(search) && !reason.includes(search) && !o.empId.toLowerCase().includes(search)) return false;
+    }
+    return true;
+  }).sort((a, b) => b.date.localeCompare(a.date));
+
+  if (filtered.length === 0) {
+    document.getElementById('otTableWrap').innerHTML = `<div style="padding:20px; text-align:center; color:var(--text-muted);">No overtime records found for this filter.</div>`;
+    return;
+  }
+
+  let html = `<table><thead><tr>
+    <th>Date</th><th>Employee</th><th>Shift</th><th>Category</th><th>Time</th><th>OT Hours</th><th>Est. Pay</th><th>Status</th><th>Reason / Remarks</th><th>Actions</th>
+  </tr></thead><tbody>`;
+
+  filtered.forEach(o => {
+    const emp = getEmployeeById(o.empId);
+    const shiftOnDate = findEmployeeShiftOnDate(o.date, o.empId) || 'Unallocated';
+    const rate = Number(state.settings.otRates[o.category] || 0);
+    const estAmt = Number(o.hours || 0) * rate;
+    const statusBadge = o.status === 'Approved' ? 'badge-P' : (o.status === 'Rejected' ? 'badge-A' : 'badge-HD');
+
+    html += `<tr>
+      <td><strong>${formatDisplayDate(o.date).ddmmyyyy}</strong></td>
+      <td>${escapeHtml(emp ? emp.name : o.empId)}</td>
+      <td><span class="badge badge-neutral">${shiftOnDate}</span></td>
+      <td><strong>${escapeHtml(o.category)}</strong></td>
+      <td>${o.startTime && o.endTime ? `${o.startTime} – ${o.endTime}` : 'Manual'}</td>
+      <td><strong>${Number(o.hours).toFixed(2)} hrs</strong></td>
+      <td>${state.settings.currency}${estAmt.toFixed(0)}</td>
+      <td><span class="badge ${statusBadge}">${o.status}</span></td>
+      <td>${escapeHtml(o.reason || '')}${o.remarks ? `<br><small style="color:var(--text-muted);">${escapeHtml(o.remarks)}</small>` : ''}</td>
+      <td style="white-space:nowrap;">
+        <button class="btn btn-sm" onclick="editOvertimeEntry('${o.id}')">✏️</button>
+        <button class="btn btn-sm btn-red" onclick="deleteOvertimeEntry('${o.id}')">🗑️</button>
+      </td>
+    </tr>`;
+  });
+
+  html += '</tbody></table>';
+  document.getElementById('otTableWrap').innerHTML = html;
+}
+
+function recalcOtHours() {
+  const start = document.getElementById('otStartTime').value;
+  const end = document.getElementById('otEndTime').value;
+  if (start && end) {
+    const [sh, sm] = start.split(':').map(Number);
+    const [eh, em] = end.split(':').map(Number);
+    let diffMins = (eh * 60 + em) - (sh * 60 + sm);
+    if (diffMins <= 0) diffMins += 24 * 60;
+    document.getElementById('otTotalHours').value = Math.round((diffMins / 60) * 100) / 100;
+  }
+  updateOtPayPreview();
+}
+
+function updateOtPayPreview() {
+  const cat = document.getElementById('otCategory').value;
+  const hrs = Number(document.getElementById('otTotalHours').value || 0);
+  const rate = Number(state.settings.otRates[cat] || 0);
+  document.getElementById('otEstPayPreview').textContent = `Rate (${cat}): ${state.settings.currency}${rate}/hr • Est. Pay: ${state.settings.currency}${(hrs * rate).toFixed(2)}`;
+}
+
+async function saveOvertimeEntry(e) {
+  e.preventDefault();
+  const date = clampDate(document.getElementById('otDate').value);
+  if (isMonthClosed(date.slice(0, 7))) {
+    showToast('Cannot add/edit overtime in a closed month!');
+    return;
+  }
+  const editId = document.getElementById('otEditId').value;
+  const empId = document.getElementById('otEmpId').value;
+  const category = document.getElementById('otCategory').value;
+  const hours = Number(document.getElementById('otTotalHours').value);
+
+  if (!editId) {
+    const dup = state.overtime.find(o => o.date === date && o.empId === empId && o.category === category);
+    if (dup && !confirm(`An overtime entry (${category}: ${dup.hours} hrs) already exists for this employee on ${formatDisplayDate(date).ddmmyyyy}. Add another entry?`)) {
+      return;
+    }
+  }
+
+  const entry = {
+    id: editId || `OT-${Date.now()}-${Math.random().toString(36).slice(2,6)}`,
+    date,
+    empId,
+    category,
+    regHours: Number(document.getElementById('otRegHours').value) || state.settings.regularDutyHours,
+    startTime: document.getElementById('otStartTime').value,
+    endTime: document.getElementById('otEndTime').value,
+    hours,
+    status: document.getElementById('otStatus').value,
+    reason: document.getElementById('otReason').value.trim(),
+    remarks: document.getElementById('otRemarks').value.trim()
+  };
+
+  await idbPut('overtime', entry);
+  const idx = state.overtime.findIndex(o => o.id === entry.id);
+  if (idx >= 0) state.overtime[idx] = entry;
+  else state.overtime.push(entry);
+
+  resetOtForm();
+  renderAll();
+  showToast('Overtime record saved');
+}
+
+function editOvertimeEntry(id) {
+  const o = state.overtime.find(x => x.id === id);
+  if (!o) return;
+  document.getElementById('otEditId').value = o.id;
+  document.getElementById('otDate').value = o.date;
+  document.getElementById('otEmpId').value = o.empId;
+  document.getElementById('otCategory').value = o.category;
+  document.getElementById('otRegHours').value = o.regHours;
+  document.getElementById('otStartTime').value = o.startTime || '';
+  document.getElementById('otEndTime').value = o.endTime || '';
+  document.getElementById('otTotalHours').value = o.hours;
+  document.getElementById('otStatus').value = o.status;
+  document.getElementById('otReason').value = o.reason || '';
+  document.getElementById('otRemarks').value = o.remarks || '';
+  updateOtPayPreview();
+  document.getElementById('otForm').scrollIntoView({ behavior: 'smooth' });
+}
+
+async function deleteOvertimeEntry(id) {
+  const o = state.overtime.find(x => x.id === id);
+  if (!o) return;
+  if (isMonthClosed(o.date.slice(0, 7))) {
+    showToast('Cannot delete overtime from a closed month!');
+    return;
+  }
+  if (!confirm('Delete this overtime record?')) return;
+  await idbDelete('overtime', id);
+  state.overtime = state.overtime.filter(x => x.id !== id);
+  renderAll();
+  showToast('Overtime entry deleted');
+}
+
+function resetOtForm() {
+  document.getElementById('otEditId').value = '';
+  document.getElementById('otDate').value = state.activeDate;
+  document.getElementById('otStartTime').value = '';
+  document.getElementById('otEndTime').value = '';
+  document.getElementById('otTotalHours').value = '';
+  document.getElementById('otReason').value = '';
+  document.getElementById('otRemarks').value = '';
+  updateOtPayPreview();
+}
+
+/* ============================================================================
+   7 & 8. MONTHLY CALCULATION ENGINE & SUMMARY TABLE
+============================================================================ */
+function findEmployeeShiftOnDate(dateStr, empId) {
+  const rec = state.dailyRecords[dateStr];
+  if (!rec) return null;
+  for (const sh of SHIFTS) {
+    if ((rec.shifts[sh] || []).includes(empId)) return sh;
+  }
+  return null;
+}
+
+function computeMonthlySummary(ym) {
+  const [y, m] = ym.split('-').map(Number);
+  const daysInMonth = new Date(y, m, 0).getDate();
+  const hdWeight = Number(state.settings.halfDayWeight || 0.5);
+  const regHrsPerDay = Number(state.settings.regularDutyHours || 8);
+  const denomRule = state.settings.attDenomRule;
+
+  const shiftTotals = {
+    A: { allocated: 0, P: 0, A: 0, HD: 0, WO: 0, leaveHol: 0 },
+    B: { allocated: 0, P: 0, A: 0, HD: 0, WO: 0, leaveHol: 0 },
+    C: { allocated: 0, P: 0, A: 0, HD: 0, WO: 0, leaveHol: 0 },
+    General: { allocated: 0, P: 0, A: 0, HD: 0, WO: 0, leaveHol: 0 }
+  };
+
+  const rows = state.employees.map(emp => {
+    let allocatedDays = 0;
+    let P = 0, A = 0, HD = 0, WO = 0, L = 0, H = 0;
+    let regularHours = 0;
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = `${ym}-${String(d).padStart(2, '0')}`;
+      const assignedShift = findEmployeeShiftOnDate(dateStr, emp.id);
+      if (!assignedShift) continue;
+
+      allocatedDays++;
+      shiftTotals[assignedShift].allocated++;
+
+      const att = state.dailyRecords[dateStr]?.attendance?.[emp.id];
+      const st = att?.status || '';
+      if (st === 'P') {
+        P++;
+        regularHours += regHrsPerDay;
+        shiftTotals[assignedShift].P++;
+      } else if (st === 'A') {
+        A++;
+        shiftTotals[assignedShift].A++;
+      } else if (st === 'HD') {
+        HD++;
+        regularHours += Number(att.hdHours || (regHrsPerDay / 2));
+        shiftTotals[assignedShift].HD++;
+      } else if (st === 'WO') {
+        WO++;
+        shiftTotals[assignedShift].WO++;
+      } else if (st === 'L') {
+        L++;
+        shiftTotals[assignedShift].leaveHol++;
+      } else if (st === 'H') {
+        H++;
+        shiftTotals[assignedShift].leaveHol++;
+      }
+    }
+
+    const empOts = state.overtime.filter(o => o.empId === emp.id && o.date.startsWith(ym) && o.status !== 'Rejected');
+    const otHours = empOts.reduce((s, o) => s + Number(o.hours || 0), 0);
+    const holidayOt = empOts.filter(o => o.category === 'Holiday OT').reduce((s, o) => s + Number(o.hours || 0), 0);
+    const woOt = empOts.filter(o => o.category === 'Weekly Off OT').reduce((s, o) => s + Number(o.hours || 0), 0);
+    const estOtPay = empOts.reduce((s, o) => s + Number(o.hours || 0) * Number(state.settings.otRates[o.category] || 0), 0);
+
+    const effectivePresent = P + (HD * hdWeight);
+    let eligibleDays = allocatedDays - WO - H;
+    if (denomRule === 'allocated_all') eligibleDays = allocatedDays;
+    else if (denomRule === 'working_plus_leave') eligibleDays = P + HD + A;
+
+    const attPct = eligibleDays > 0 ? (effectivePresent / eligibleDays) * 100 : 0;
+
+    return {
+      emp,
+      allocatedDays,
+      P, A, HD, WO, L, H,
+      effectivePresent,
+      eligibleDays,
+      regularHours,
+      otHours,
+      holidayOt,
+      woOt,
+      estOtPay,
+      attPct
+    };
+  });
+
+  const totalOtHours = rows.reduce((s, r) => s + r.otHours, 0);
+  const totalPresent = rows.reduce((s, r) => s + r.P, 0);
+  const activeRows = rows.filter(r => r.eligibleDays > 0);
+  const avgAttendancePct = activeRows.length > 0
+    ? activeRows.reduce((s, r) => s + r.attPct, 0) / activeRows.length
+    : 0;
+
+  return {
+    ym,
+    rows,
+    shiftTotals,
+    deptSummary: { totalOtHours, totalPresent, avgAttendancePct }
+  };
+}
+
+function renderMonthlySection() {
+  const dInfo = formatDisplayDate(state.activeDate);
+  const ym = dInfo.ym;
+  const closed = isMonthClosed(ym);
+  document.getElementById('monthlyHeaderLabel').textContent = `${dInfo.monthYear} • ${state.settings.plantName} (${state.settings.deptName})`;
+  document.getElementById('btnCloseMonth').textContent = closed ? '🔓 Reopen Month' : '🔒 Close Month';
+  document.getElementById('btnCloseMonth').className = closed ? 'btn btn-sm btn-amber' : 'btn btn-sm btn-primary';
+
+  document.getElementById('monthClosedBanner').innerHTML = closed
+    ? `<div class="alert alert-danger"><span>🔒 <strong>${dInfo.monthYear}</strong> is officially CLOSED. Click "Reopen Month" to unlock.</span></div>`
+    : '';
+
+  const data = computeMonthlySummary(ym);
+
+  document.getElementById('formulaExplanationBox').innerHTML = `
+    <span><strong>Formula:</strong> Effective Present = Full Present (P) + (Half-Days × ${state.settings.halfDayWeight}). Attendance % = (Effective Present ÷ Eligible Scheduled Days) × 100. <em>Unallocated dates are excluded and never auto-marked Absent or Weekly Off.</em></span>
+  `;
+
+  const sortedByAtt = [...data.rows].filter(r => r.eligibleDays > 0).sort((a, b) => b.attPct - a.attPct);
+  const topAtt = sortedByAtt[0];
+  const sortedByOt = [...data.rows].filter(r => r.otHours > 0).sort((a, b) => b.otHours - a.otHours);
+  const topOt = sortedByOt[0];
+  const excessiveAbs = data.rows.filter(r => r.A >= state.settings.absenceThreshold);
+
+  document.getElementById('monthlyHighlightCards').innerHTML = `
+    <div class="kpi-card green">
+      <div class="kpi-label">🏆 Top Attendance Rank</div>
+      <div class="kpi-value" style="font-size:17px;">${topAtt ? escapeHtml(topAtt.emp.name) : '—'}</div>
+      <div class="kpi-sub">${topAtt ? `${topAtt.attPct.toFixed(1)}% (${topAtt.effectivePresent}/${topAtt.eligibleDays}d)` : 'No records yet'}</div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">⏱️ Highest Overtime</div>
+      <div class="kpi-value" style="font-size:17px;">${topOt ? escapeHtml(topOt.emp.name) : '—'}</div>
+      <div class="kpi-sub">${topOt ? `${topOt.otHours.toFixed(1)} hrs (${state.settings.currency}${topOt.estOtPay.toFixed(0)})` : '0 hrs recorded'}</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-label">⚠️ Excessive Absences (≥${state.settings.absenceThreshold}d)</div>
+      <div class="kpi-value" style="font-size:17px;">${excessiveAbs.length} Staff</div>
+      <div class="kpi-sub">${excessiveAbs.length ? excessiveAbs.map(x => `${x.emp.name} (${x.A}d)`).join(', ') : 'None in this month'}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">📊 Dept Monthly Totals</div>
+      <div class="kpi-value" style="font-size:17px;">${data.deptSummary.avgAttendancePct.toFixed(1)}% Avg</div>
+      <div class="kpi-sub">Total OT: ${data.deptSummary.totalOtHours.toFixed(1)} hrs | P: ${data.deptSummary.totalPresent}</div>
+    </div>
+  `;
+
+  const search = document.getElementById('monthlySearch').value.trim().toLowerCase();
+  const sortMode = document.getElementById('monthlySort').value;
+
+  let displayRows = data.rows.filter(r =>
+    r.emp.name.toLowerCase().includes(search) || r.emp.id.toLowerCase().includes(search)
+  );
+
+  if (sortMode === 'attDesc') displayRows.sort((a, b) => b.attPct - a.attPct);
+  else if (sortMode === 'attAsc') displayRows.sort((a, b) => a.attPct - b.attPct);
+  else if (sortMode === 'otDesc') displayRows.sort((a, b) => b.otHours - a.otHours);
+  else if (sortMode === 'absDesc') displayRows.sort((a, b) => b.A - a.A);
+  else displayRows.sort((a, b) => a.emp.id.localeCompare(b.emp.id));
+
+  let tbl = `<table><thead><tr>
+    <th>Rank</th><th>Employee</th><th>Alloc</th><th>P</th><th>A</th><th>HD</th><th>WO</th><th>L</th><th>H</th>
+    <th>Eff. Days</th><th>Reg Hrs</th><th>OT Hrs</th><th>Hol/WO OT</th><th>Est. OT Pay</th><th>Att %</th>
+  </tr></thead><tbody>`;
+
+  displayRows.forEach((r, idx) => {
+    const pctBadge = r.attPct >= 85 ? 'badge-P' : (r.attPct >= 65 ? 'badge-HD' : 'badge-A');
+    tbl += `<tr>
+      <td><strong>#${idx + 1}</strong></td>
+      <td><a href="#" onclick="openEmployeeHistory('${r.emp.id}'); return false;" style="font-weight:700; color:var(--accent);">${escapeHtml(r.emp.name)}</a><br><small style="color:var(--text-muted);">${r.emp.id}</small></td>
+      <td>${r.allocatedDays}</td>
+      <td style="color:var(--green); font-weight:700;">${r.P}</td>
+      <td style="color:var(--red); font-weight:700;">${r.A}</td>
+      <td style="color:var(--amber); font-weight:700;">${r.HD}</td>
+      <td style="color:var(--purple); font-weight:700;">${r.WO}</td>
+      <td style="color:var(--blue); font-weight:700;">${r.L}</td>
+      <td>${r.H}</td>
+      <td><strong>${r.effectivePresent.toFixed(1)}</strong> / ${r.eligibleDays}</td>
+      <td>${r.regularHours.toFixed(1)}h</td>
+      <td><strong>${r.otHours.toFixed(1)}h</strong></td>
+      <td>${r.holidayOt.toFixed(1)}h / ${r.woOt.toFixed(1)}h</td>
+      <td>${state.settings.currency}${r.estOtPay.toFixed(0)}</td>
+      <td><span class="badge ${pctBadge}">${r.attPct.toFixed(1)}%</span></td>
+    </tr>`;
+  });
+
+  tbl += '</tbody></table>';
+  document.getElementById('monthlySummaryTableWrap').innerHTML = tbl;
+
+  let stHtml = `<table><thead><tr>
+    <th>Shift</th><th>Timing</th><th>Man-Shifts Allocated</th><th>P</th><th>A</th><th>HD</th><th>WO</th><th>Leave (L) / Holiday (H)</th>
+  </tr></thead><tbody>`;
+  SHIFTS.forEach(sh => {
+    const t = data.shiftTotals[sh];
+    stHtml += `<tr>
+      <td><strong>${sh === 'General' ? 'General Shift' : sh + ' Shift'}</strong></td>
+      <td>${escapeHtml(state.settings.shiftTimings[sh])}</td>
+      <td><strong>${t.allocated}</strong></td>
+      <td>${t.P}</td>
+      <td>${t.A}</td>
+      <td>${t.HD}</td>
+      <td>${t.WO}</td>
+      <td>${t.leaveHol}</td>
+    </tr>`;
+  });
+  stHtml += '</tbody></table>';
+  document.getElementById('monthlyShiftTotalsWrap').innerHTML = stHtml;
+}
+
+async function toggleMonthClose() {
+  const ym = state.activeDate.slice(0, 7);
+  const label = formatDisplayDate(state.activeDate).monthYear;
+  if (isMonthClosed(ym)) {
+    if (!confirm(`Reopen ${label} for editing?`)) return;
+    delete state.closedMonths[ym];
+    showToast(`${label} reopened`);
+  } else {
+    if (!confirm(`Close ${label}? Once closed, attendance, shifts, and overtime for ${label} will be locked until reopened.`)) return;
+    state.closedMonths[ym] = true;
+    showToast(`${label} officially closed`);
+  }
+  await idbPut('meta', { key: 'closedMonths', value: state.closedMonths });
+  renderAll();
+}
+
+/* ============================================================================
+   9. SHIFT-WISE MONTHLY REPORT & EMPLOYEE WORK HISTORY
+============================================================================ */
+function openEmployeeHistory(empId) {
+  switchTab('shiftwise');
+  document.getElementById('historyEmpSelect').value = empId;
+  renderShiftwiseHistory();
+}
+
+function renderShiftwiseHistory() {
+  const sel = document.getElementById('historyEmpSelect');
+  const prevVal = sel.value;
+  sel.innerHTML = state.employees.map(e =>
+    `<option value="${e.id}">${escapeHtml(e.name)} (${e.id})</option>`
+  ).join('');
+  if (prevVal && state.employees.some(e => e.id === prevVal)) sel.value = prevVal;
+
+  const empId = sel.value;
+  if (!empId) return;
+  const emp = getEmployeeById(empId);
+  const range = document.getElementById('historyRangeSelect').value;
+  const ym = state.activeDate.slice(0, 7);
+
+  const dateSet = new Set();
+  Object.keys(state.dailyRecords).forEach(dt => {
+    if (range === 'month' && !dt.startsWith(ym)) return;
+    if (findEmployeeShiftOnDate(dt, empId)) dateSet.add(dt);
+  });
+  state.overtime.forEach(o => {
+    if (o.empId !== empId) return;
+    if (range === 'month' && !o.date.startsWith(ym)) return;
+    dateSet.add(o.date);
+  });
+
+  const sortedDates = [...dateSet].sort();
+  let shiftCounts = { A: 0, B: 0, C: 0, General: 0 };
+  let p = 0, a = 0, hd = 0, wo = 0, l = 0, otTotal = 0;
+
+  let rowsHtml = '';
+  sortedDates.forEach(dt => {
+    const info = formatDisplayDate(dt);
+    const sh = findEmployeeShiftOnDate(dt, empId);
+    if (sh) shiftCounts[sh]++;
+
+    const att = state.dailyRecords[dt]?.attendance?.[empId];
+    const st = att?.status || '';
+    if (st === 'P') p++;
+    else if (st === 'A') a++;
+    else if (st === 'HD') hd++;
+    else if (st === 'WO') wo++;
+    else if (st === 'L') l++;
+
+    const dayOts = state.overtime.filter(o => o.date === dt && o.empId === empId && o.status !== 'Rejected');
+    const dayOtHrs = dayOts.reduce((s, o) => s + Number(o.hours || 0), 0);
+    otTotal += dayOtHrs;
+
+    const statusBadge = st
+      ? `<span class="badge ${ATTENDANCE_TYPES[st].badge}">${ATTENDANCE_TYPES[st].label}${st === 'HD' && att.hdSession ? ` (${att.hdSession})` : ''}</span>`
+      : '<span class="badge badge-neutral">Not Marked</span>';
+
+    rowsHtml += `<tr>
+      <td><a href="#" onclick="setActiveDate('${dt}'); switchTab('attendance'); return false;" style="font-weight:700; color:var(--accent);">${info.ddmmyyyy}</a></td>
+      <td>${info.dayName}</td>
+      <td><strong>${sh ? (sh === 'General' ? 'General' : sh + ' Shift') : '—'}</strong></td>
+      <td>${statusBadge}</td>
+      <td><strong>${dayOtHrs > 0 ? dayOtHrs.toFixed(1) + ' hrs' : '0 hrs'}</strong></td>
+      <td>${escapeHtml(att?.remark || '')}</td>
+    </tr>`;
+  });
+
+  document.getElementById('empHistoryKpis').innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">Employee</div>
+      <div class="kpi-value" style="font-size:17px;">${escapeHtml(emp?.name || empId)}</div>
+      <div class="kpi-sub">${empId} • ${escapeHtml(emp?.designation || '')}</div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">Shift Rotation Split</div>
+      <div class="kpi-value" style="font-size:15px;">A:${shiftCounts.A} | B:${shiftCounts.B} | C:${shiftCounts.C} | G:${shiftCounts.General}</div>
+      <div class="kpi-sub">Total Allocated Days: ${sortedDates.length}</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Attendance Record</div>
+      <div class="kpi-value" style="font-size:15px;">P:${p} | HD:${hd} | WO:${wo} | L:${l} | A:${a}</div>
+      <div class="kpi-sub">${range === 'month' ? formatDisplayDate(state.activeDate).monthYear : 'Dec 2026 – Dec 2031'}</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">Total Overtime</div>
+      <div class="kpi-value">${otTotal.toFixed(1)} hrs</div>
+      <div class="kpi-sub">Approved & Pending OT</div>
+    </div>
+  `;
+
+  document.getElementById('empHistoryTableWrap').innerHTML = rowsHtml
+    ? `<table><thead><tr><th>Date</th><th>Day</th><th>Assigned Shift</th><th>Attendance</th><th>OT</th><th>Remarks</th></tr></thead><tbody>${rowsHtml}</tbody></table>`
+    : `<div style="padding:20px; text-align:center; color:var(--text-muted);">No shift allocation or overtime history found for this selection.</div>`;
+}
+
+/* ============================================================================
+   10. MONTHLY INTERACTIVE CALENDAR VIEW
+============================================================================ */
+function renderCalendarView() {
+  const dInfo = formatDisplayDate(state.activeDate);
+  const ym = dInfo.ym;
+  const [y, m] = ym.split('-').map(Number);
+
+  const empFilter = document.getElementById('calEmpFilter');
+  const prevFilter = empFilter.value || 'ALL';
+  empFilter.innerHTML = `<option value="ALL">All Employees (Department View)</option>` +
+    state.employees.map(e => `<option value="${e.id}">${escapeHtml(e.name)} (${e.id})</option>`).join('');
+  empFilter.value = prevFilter;
+
+  document.getElementById('calSubtitle').textContent = `${dInfo.monthYear} — Click any date cell to open shift allocation & attendance`;
+
+  const firstDayWeekday = new Date(y, m - 1, 1).getDay();
+  const daysInMonth = new Date(y, m, 0).getDate();
+
+  const headers = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+    .map(d => `<div class="cal-head">${d}</div>`).join('');
+
+  let cells = '';
+  for (let i = 0; i < firstDayWeekday; i++) {
+    cells += `<div class="cal-cell empty"></div>`;
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dtStr = `${ym}-${String(d).padStart(2, '0')}`;
+    const isSel = dtStr === state.activeDate;
+    const rec = state.dailyRecords[dtStr];
+    let bodyHtml = '';
+
+    if (prevFilter === 'ALL') {
+      let p=0, a=0, hd=0, wo=0, l=0, alloc=0;
+      if (rec) {
+        SHIFTS.forEach(s => (rec.shifts[s]||[]).forEach(id => {
+          alloc++;
+          const st = rec.attendance?.[id]?.status;
+          if (st==='P') p++; else if (st==='A') a++; else if (st==='HD') hd++; else if (st==='WO') wo++; else if (st==='L') l++;
+        }));
+      }
+      const otHrs = state.overtime.filter(o => o.date === dtStr && o.status !== 'Rejected').reduce((s, o) => s + Number(o.hours||0), 0);
+      if (alloc > 0) {
+        bodyHtml = `<div class="cal-pills">
+          ${p ? `<span class="cal-pill badge-P">P:${p}</span>` : ''}
+          ${a ? `<span class="cal-pill badge-A">A:${a}</span>` : ''}
+          ${hd ? `<span class="cal-pill badge-HD">HD:${hd}</span>` : ''}
+          ${wo ? `<span class="cal-pill badge-WO">WO:${wo}</span>` : ''}
+          ${l ? `<span class="cal-pill badge-L">L:${l}</span>` : ''}
+          ${(!p && !a && !hd && !wo && !l) ? `<span class="cal-pill badge-neutral">Roster:${alloc}</span>` : ''}
+          ${otHrs > 0 ? `<span class="cal-pill badge-neutral">⏱️${otHrs}h</span>` : ''}
+        </div>`;
+      }
+    } else {
+      const sh = findEmployeeShiftOnDate(dtStr, prevFilter);
+      const st = rec?.attendance?.[prevFilter]?.status;
+      const otHrs = state.overtime.filter(o => o.date === dtStr && o.empId === prevFilter && o.status !== 'Rejected').reduce((s, o) => s + Number(o.hours||0), 0);
+      bodyHtml = `<div class="cal-pills">
+        ${sh ? `<span class="cal-pill badge-neutral">${sh}</span>` : ''}
+        ${st ? `<span class="cal-pill ${ATTENDANCE_TYPES[st].badge}">${st}</span>` : ''}
+        ${otHrs > 0 ? `<span class="cal-pill badge-neutral">⏱️${otHrs}h</span>` : ''}
+      </div>`;
+    }
+
+    cells += `
+      <div class="cal-cell ${isSel ? 'selected' : ''}" onclick="onCalendarDateClick('${dtStr}')">
+        <div class="cal-day-num">
+          <span>${d}</span>
+          ${rec?.locked ? '<span style="font-size:10px;">🔒</span>' : ''}
+        </div>
+        ${bodyHtml}
+      </div>
+    `;
+  }
+
+  document.getElementById('calendarGrid').innerHTML = headers + cells;
+}
+
+function onCalendarDateClick(dtStr) {
+  setActiveDate(dtStr);
+  switchTab('allocation');
+  showToast(`Opened ${formatDisplayDate(dtStr).full}`);
+}
+
+/* ============================================================================
+   2. EMPLOYEE MASTER REGISTER
+============================================================================ */
+function renderEmployeesTable() {
+  const search = document.getElementById('empSearchInput').value.trim().toLowerCase();
+  const statusFilter = document.getElementById('empStatusFilter').value;
+
+  const list = state.employees.filter(e => {
+    if (statusFilter !== 'ALL' && e.status !== statusFilter) return false;
+    if (search) {
+      return e.name.toLowerCase().includes(search) ||
+             e.id.toLowerCase().includes(search) ||
+             (e.designation || '').toLowerCase().includes(search);
+    }
+    return true;
+  });
+
+  let html = `<table><thead><tr>
+    <th>ID</th><th>Full Name</th><th>Designation</th><th>Department</th><th>Joining</th><th>Contact</th><th>Status</th><th>Actions</th>
+  </tr></thead><tbody>`;
+
+  list.forEach(emp => {
+    const stBadge = emp.status === 'Active' ? 'badge-P' : 'badge-A';
+    html += `<tr>
+      <td><strong>${escapeHtml(emp.id)}</strong></td>
+      <td><strong>${escapeHtml(emp.name)}</strong></td>
+      <td>${escapeHtml(emp.designation)}</td>
+      <td>${escapeHtml(emp.department)}</td>
+      <td>${escapeHtml(emp.joiningDate || '—')}</td>
+      <td>${escapeHtml(emp.phone || '—')}</td>
+      <td><span class="badge ${stBadge}">${emp.status}</span></td>
+      <td style="white-space:nowrap;">
+        <button class="btn btn-sm" onclick="openEmpModal('${emp.id}')">✏️</button>
+        <button class="btn btn-sm" onclick="toggleEmployeeStatus('${emp.id}')">${emp.status === 'Active' ? '⏸️' : '▶️'}</button>
+        <button class="btn btn-sm" onclick="openEmployeeHistory('${emp.id}')">📜</button>
+        <button class="btn btn-sm btn-red" onclick="deleteEmployee('${emp.id}')">🗑️</button>
+      </td>
+    </tr>`;
+  });
+
+  html += '</tbody></table>';
+  document.getElementById('empMasterTableWrap').innerHTML = html;
+}
+
+function generateNextEmployeeId() {
+  let maxNum = 0;
+  state.employees.forEach(e => {
+    const m = e.id.match(/(\d+)$/);
+    if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
+  });
+  return `EMP-${String(maxNum + 1).padStart(3, '0')}`;
+}
+
+function openEmpModal(empId = null) {
+  const modal = document.getElementById('empModal');
+  if (empId) {
+    const emp = getEmployeeById(empId);
+    if (!emp) return;
+    document.getElementById('empModalTitle').textContent = `✏️ Edit Employee (${emp.id})`;
+    document.getElementById('empFormInternalId').value = emp.id;
+    document.getElementById('empFormCode').value = emp.id;
+    document.getElementById('empFormCode').disabled = true;
+    document.getElementById('empFormName').value = emp.name;
+    document.getElementById('empFormDesig').value = emp.designation || 'Crane Operator';
+    document.getElementById('empFormDept').value = emp.department || 'Crane Department';
+    document.getElementById('empFormJoinDate').value = emp.joiningDate || '2026-12-01';
+    document.getElementById('empFormPhone').value = emp.phone || '';
+    document.getElementById('empFormStatus').value = emp.status || 'Active';
+  } else {
+    document.getElementById('empModalTitle').textContent = '➕ Add New Employee';
+    document.getElementById('empFormInternalId').value = '';
+    document.getElementById('empFormCode').value = generateNextEmployeeId();
+    document.getElementById('empFormCode').disabled = false;
+    document.getElementById('empFormName').value = '';
+    document.getElementById('empFormDesig').value = 'Crane Operator';
+    document.getElementById('empFormDept').value = 'Crane Department';
+    document.getElementById('empFormJoinDate').value = state.activeDate;
+    document.getElementById('empFormPhone').value = '';
+    document.getElementById('empFormStatus').value = 'Active';
+  }
+  modal.classList.add('open');
+}
+
+async function saveEmployeeForm(e) {
+  e.preventDefault();
+  const existingId = document.getElementById('empFormInternalId').value;
+  const code = existingId || document.getElementById('empFormCode').value.trim().toUpperCase();
+  const name = document.getElementById('empFormName').value.trim();
+
+  if (!code || !name) return;
+  if (!existingId && state.employees.some(x => x.id === code)) {
+    alert(`Employee ID "${code}" already exists.`);
+    return;
+  }
+
+  const empObj = {
+    id: code,
+    name,
+    designation: document.getElementById('empFormDesig').value.trim(),
+    department: document.getElementById('empFormDept').value.trim(),
+    joiningDate: document.getElementById('empFormJoinDate').value,
+    phone: document.getElementById('empFormPhone').value.trim(),
+    status: document.getElementById('empFormStatus').value
+  };
+
+  await idbPut('employees', empObj);
+  const idx = state.employees.findIndex(x => x.id === code);
+  if (idx >= 0) state.employees[idx] = empObj;
+  else state.employees.push(empObj);
+  state.employees.sort((a, b) => a.id.localeCompare(b.id));
+
+  closeModal('empModal');
+  renderAll();
+  showToast(existingId ? 'Employee updated (ID preserved)' : `Added ${name} (${code})`);
+}
+
+async function toggleEmployeeStatus(empId) {
+  const emp = getEmployeeById(empId);
+  if (!emp) return;
+  emp.status = emp.status === 'Active' ? 'Inactive' : 'Active';
+  await idbPut('employees', emp);
+  renderAll();
+  showToast(`${emp.name} marked ${emp.status}`);
+}
+
+async function deleteEmployee(empId) {
+  const emp = getEmployeeById(empId);
+  if (!emp) return;
+  if (!confirm(`WARNING: Permanently remove ${emp.name} (${emp.id}) from the Employee Master Register?`)) return;
+  await idbDelete('employees', empId);
+  state.employees = state.employees.filter(e => e.id !== empId);
+  renderAll();
+  showToast(`Removed ${emp.name}`);
+}
+
+/* ============================================================================
+   11. IMPROVED WHATSAPP FORMATTING & SHARING
+============================================================================ */
+function buildWhatsAppReportText(type) {
+  const dInfo = formatDisplayDate(state.activeDate);
+  const rec = getOrCreateDailyRecord(state.activeDate);
+  const plant = state.settings.plantName;
+  const dept = state.settings.deptName;
+  const divider = '━━━━━━━━━━━━━━━━━━━━';
+
+  if (type === 'daily') {
+    let lines = [
+      `🏗️ *${plant} – ${dept}*`,
+      `📋 *DAILY ATTENDANCE REPORT*`,
+      `📅 *Date:* ${dInfo.full} (${dInfo.dayName})`,
+      divider,
+      ``
+    ];
+    let p=0, a=0, hd=0, wo=0, l=0, h=0;
+
+    SHIFTS.forEach(sh => {
+      const shiftLabel = sh === 'General' ? '*GENERAL SHIFT*' : `*${sh} SHIFT*`;
+      const timing = `_(${state.settings.shiftTimings[sh]})_`;
+      lines.push(`🔹 ${shiftLabel} ${timing}`);
+      const list = rec.shifts[sh];
+      if (list.length === 0) {
+        lines.push(`   • _No staff assigned_`);
+      } else {
+        list.forEach((id, i) => {
+          const name = getEmployeeById(id)?.name || id;
+          const st = rec.attendance[id]?.status;
+          const label = st ? ATTENDANCE_TYPES[st].label : 'Not Marked';
+          const icon = st === 'P' ? '✅' : (st === 'A' ? '❌' : (st === 'HD' ? '🌗' : (st === 'WO' ? '🟣' : (st === 'L' ? '🔵' : (st === 'H' ? '🎉' : '⏳')))));
+          if (st === 'P') p++;
+          else if (st === 'A') a++;
+          else if (st === 'HD') hd++;
+          else if (st === 'WO') wo++;
+          else if (st === 'L') l++;
+          else if (st === 'H') h++;
+          lines.push(`   ${i + 1}. *${name}* – ${icon} *${label}*`);
+        });
+      }
+      lines.push(``);
+    });
+
+    const dayOt = state.overtime.filter(o => o.date === state.activeDate && o.status !== 'Rejected')
+      .reduce((s, o) => s + Number(o.hours || 0), 0);
+
+    lines.push(divider);
+    lines.push(`📊 *TOTAL SUMMARY*`);
+    lines.push(`• *Present (P):* ${p}`);
+    lines.push(`• *Absent (A):* ${a}`);
+    lines.push(`• *Half Day (HD):* ${hd}`);
+    lines.push(`• *Weekly Off (WO):* ${wo}`);
+    lines.push(`• *Leave (L):* ${l}`);
+    if (h > 0) lines.push(`• *Holiday (H):* ${h}`);
+    lines.push(`• *Total OT Hours:* *${dayOt.toFixed(1)} hrs*`);
+    if (rec.generalRemark) {
+      lines.push(``);
+      lines.push(`📝 *Remarks:* ${rec.generalRemark}`);
+    }
+    lines.push(divider);
+    return lines.join('\n');
+  }
+
+  if (type === 'shiftwise') {
+    let lines = [
+      `🏗️ *${plant} – ${dept}*`,
+      `🔄 *DAILY SHIFT ALLOCATION ROSTER*`,
+      `📅 *Date:* ${dInfo.full} (${dInfo.dayName})`,
+      divider,
+      ``
+    ];
+    SHIFTS.forEach(sh => {
+      const shiftLabel = sh === 'General' ? '*GENERAL SHIFT*' : `*${sh} SHIFT*`;
+      lines.push(`🔸 ${shiftLabel} _(${state.settings.shiftTimings[sh]})_`);
+      const list = rec.shifts[sh];
+      if (!list.length) lines.push(`   • _None_`);
+      else list.forEach((id, i) => lines.push(`   ${i + 1}. *${getEmployeeById(id)?.name || id}*`));
+      lines.push(``);
+    });
+    lines.push(divider);
+    return lines.join('\n');
+  }
+
+  if (type === 'monthly') {
+    const mData = computeMonthlySummary(dInfo.ym);
+    let lines = [
+      `🏗️ *${plant} – ${dept}*`,
+      `📑 *MONTHLY ATTENDANCE SUMMARY*`,
+      `🗓️ *Month:* ${dInfo.monthYear}`,
+      divider,
+      ``
+    ];
+    mData.rows.forEach((r, i) => {
+      lines.push(`${i+1}. *${r.emp.name}*`);
+      lines.push(`   P: *${r.P}* | A: *${r.A}* | HD: *${r.HD}* | WO: *${r.WO}* | L: *${r.L}*`);
+      lines.push(`   OT: *${r.otHours.toFixed(1)}h* | Att: *${r.attPct.toFixed(1)}%*`);
+    });
+    lines.push(``);
+    lines.push(divider);
+    lines.push(`📈 *Dept Avg Attendance:* *${mData.deptSummary.avgAttendancePct.toFixed(1)}%*`);
+    lines.push(`⏱️ *Total Dept Overtime:* *${mData.deptSummary.totalOtHours.toFixed(1)} hrs*`);
+    lines.push(divider);
+    return lines.join('\n');
+  }
+
+  if (type === 'overtime') {
+    const ots = state.overtime.filter(o => o.date.startsWith(dInfo.ym) && o.status !== 'Rejected');
+    let lines = [
+      `🏗️ *${plant} – ${dept}*`,
+      `⏱️ *MONTHLY OVERTIME REPORT*`,
+      `🗓️ *Month:* ${dInfo.monthYear}`,
+      divider,
+      ``
+    ];
+    if (!ots.length) {
+      lines.push('_No overtime recorded for this month._');
+    } else {
+      ots.forEach((o, i) => {
+        lines.push(`${i+1}. *${formatDisplayDate(o.date).ddmmyyyy}* – *${getEmployeeById(o.empId)?.name || o.empId}*`);
+        lines.push(`   Category: *${o.category}* | Hours: *${Number(o.hours).toFixed(1)} hrs*`);
+      });
+      const tot = ots.reduce((s, o) => s + Number(o.hours || 0), 0);
+      lines.push(``);
+      lines.push(divider);
+      lines.push(`⏱️ *Total OT Hours:* *${tot.toFixed(1)} hrs*`);
+      lines.push(divider);
+    }
+    return lines.join('\n');
+  }
+  return '';
+}
+
+function generateWaPreview(type) {
+  document.getElementById('waPreviewText').value = buildWhatsAppReportText(type);
+}
+
+function shareWhatsAppDaily() {
+  switchTab('reports');
+  generateWaPreview('daily');
+  openWhatsAppDirect();
+}
+
+function shareWhatsAppMonthly() {
+  switchTab('reports');
+  generateWaPreview('monthly');
+  openWhatsAppDirect();
+}
+
+function openWhatsAppDirect() {
+  const text = document.getElementById('waPreviewText').value || buildWhatsAppReportText('daily');
+  const rawPhone = (document.getElementById('waTargetPhone')?.value || '').replace(/\D/g, '');
+  const encoded = encodeURIComponent(text);
+  const waUrl = rawPhone
+    ? `https://wa.me/${rawPhone}?text=${encoded}`
+    : `https://api.whatsapp.com/send?text=${encoded}`;
+  window.open(waUrl, '_blank', 'noopener,noreferrer');
+  showToast('Opening WhatsApp with formatted report...');
+}
+
+async function shareViaSystemShare() {
+  const text = document.getElementById('waPreviewText').value || buildWhatsAppReportText('daily');
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: `${state.settings.plantName} – ${state.settings.deptName}`,
+        text
+      });
+      showToast('Shared via device share sheet');
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  copyWaReport();
+  openWhatsAppDirect();
+}
+
+function copyWaReport() {
+  const ta = document.getElementById('waPreviewText');
+  const val = ta.value || buildWhatsAppReportText('daily');
+  ta.value = val;
+  ta.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(val).catch(() => document.execCommand('copy'));
+  } else {
+    document.execCommand('copy');
+  }
+  showToast('Formatted WhatsApp report copied!');
+}
+
+function downloadHtmlAppFile() {
+  const htmlSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'RMPP_EP3_Crane_Department_App.html';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Downloaded RMPP_EP3_Crane_Department_App.html');
+}
+
+function downloadCsvFile(filename, rows) {
+  const csvContent = '\uFEFF' + rows.map(r => r.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast(`Exported ${filename}`);
+}
+
+function exportDailyCSV() {
+  const dt = state.activeDate;
+  const rec = getOrCreateDailyRecord(dt);
+  const rows = [['Plant', 'Department', 'Date', 'Shift', 'Employee ID', 'Employee Name', 'Attendance Code', 'Attendance Status', 'Half-Day Session', 'Remark']];
+  SHIFTS.forEach(sh => {
+    rec.shifts[sh].forEach(id => {
+      const emp = getEmployeeById(id);
+      const att = rec.attendance[id] || {};
+      rows.push([
+        state.settings.plantName, state.settings.deptName, dt, sh,
+        id, emp ? emp.name : id, att.status || '',
+        att.status ? ATTENDANCE_TYPES[att.status].label : 'Not Marked',
+        att.hdSession || '', att.remark || ''
+      ]);
+    });
+  });
+  downloadCsvFile(`RMPP_EP3_Daily_Attendance_${dt}.csv`, rows);
+}
+
+function exportMonthlyCSV() {
+  const ym = state.activeDate.slice(0, 7);
+  const data = computeMonthlySummary(ym);
+  const rows = [['Employee ID', 'Employee Name', 'Month', 'Allocated Days', 'Present (P)', 'Absent (A)', 'Half Day (HD)', 'Weekly Off (WO)', 'Leave (L)', 'Holiday (H)', 'Effective Present Days', 'Eligible Days', 'Regular Hours', 'Total OT Hours', 'Holiday OT', 'Weekly Off OT', 'Est OT Pay', 'Attendance %']];
+  data.rows.forEach(r => {
+    rows.push([
+      r.emp.id, r.emp.name, ym, r.allocatedDays,
+      r.P, r.A, r.HD, r.WO, r.L, r.H,
+      r.effectivePresent.toFixed(2), r.eligibleDays, r.regularHours.toFixed(1),
+      r.otHours.toFixed(2), r.holidayOt.toFixed(2), r.woOt.toFixed(2),
+      r.estOtPay.toFixed(2), r.attPct.toFixed(2) + '%'
+    ]);
+  });
+  downloadCsvFile(`RMPP_EP3_Monthly_Summary_${ym}.csv`, rows);
+}
+
+function exportDetailedMatrixCSV() {
+  const ym = state.activeDate.slice(0, 7);
+  const [y, m] = ym.split('-').map(Number);
+  const days = new Date(y, m, 0).getDate();
+  const header = ['Employee ID', 'Employee Name'];
+  for (let d = 1; d <= days; d++) header.push(`${String(d).padStart(2,'0')}-${String(m).padStart(2,'0')}`);
+  const rows = [header];
+
+  state.employees.forEach(emp => {
+    const row = [emp.id, emp.name];
+    for (let d = 1; d <= days; d++) {
+      const dt = `${ym}-${String(d).padStart(2,'0')}`;
+      const sh = findEmployeeShiftOnDate(dt, emp.id);
+      const st = state.dailyRecords[dt]?.attendance?.[emp.id]?.status || '';
+      row.push(sh ? `${sh}:${st || '-'}` : '');
+    }
+    rows.push(row);
+  });
+  downloadCsvFile(`RMPP_EP3_Month_Matrix_${ym}.csv`, rows);
+}
+
+function exportOvertimeCSV() {
+  const ym = state.activeDate.slice(0, 7);
+  const rows = [['Date', 'Employee ID', 'Employee Name', 'Shift', 'Category', 'Start Time', 'End Time', 'OT Hours', 'Status', 'Est Pay', 'Reason', 'Remarks']];
+  state.overtime.filter(o => o.date.startsWith(ym)).forEach(o => {
+    const rate = Number(state.settings.otRates[o.category] || 0);
+    rows.push([
+      o.date, o.empId, getEmployeeById(o.empId)?.name || o.empId,
+      findEmployeeShiftOnDate(o.date, o.empId) || '',
+      o.category, o.startTime || '', o.endTime || '', o.hours,
+      o.status, (Number(o.hours || 0) * rate).toFixed(2),
+      o.reason || '', o.remarks || ''
+    ]);
+  });
+  downloadCsvFile(`RMPP_EP3_Overtime_${ym}.csv`, rows);
+}
+
+function printSection(sectionId) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('print-target'));
+  const sec = document.getElementById(sectionId);
+  if (sec) sec.classList.add('print-target');
+  window.print();
+}
+
+/* ============================================================================
+   13 & 14. SETTINGS, JSON BACKUP, RESTORE & INTEGRITY
+============================================================================ */
+function renderSettingsForm() {
+  const s = state.settings;
+  document.getElementById('setPlantName').value = s.plantName;
+  document.getElementById('setDeptName').value = s.deptName;
+  document.getElementById('setRegHours').value = s.regularDutyHours;
+  document.getElementById('setShiftA').value = s.shiftTimings.A;
+  document.getElementById('setShiftB').value = s.shiftTimings.B;
+  document.getElementById('setShiftC').value = s.shiftTimings.C;
+  document.getElementById('setShiftG').value = s.shiftTimings.General;
+  document.getElementById('setHalfDayWeight').value = s.halfDayWeight;
+  document.getElementById('setAttDenomRule').value = s.attDenomRule;
+  document.getElementById('setWoRuleText').value = s.woRuleText;
+  document.getElementById('setAbsenceThreshold').value = s.absenceThreshold;
+  document.getElementById('setCurrency').value = s.currency;
+  document.getElementById('setRateNormal').value = s.otRates['Normal OT'];
+  document.getElementById('setRateHoliday').value = s.otRates['Holiday OT'];
+  document.getElementById('setRateWo').value = s.otRates['Weekly Off OT'];
+  document.getElementById('setRateEmergency').value = s.otRates['Emergency OT'];
+
+  const totalDates = Object.keys(state.dailyRecords).length;
+  document.getElementById('dbHealthStatus').innerHTML = `
+    <div class="alert alert-success">
+      <span>✅ <strong>IndexedDB Active:</strong> ${state.employees.length} Employees • ${totalDates} Saved Date Rosters • ${state.overtime.length} Overtime Records • ${Object.keys(state.closedMonths).length} Closed Months</span>
+    </div>
+  `;
+}
+
+function saveSettingsForm() {
+  state.settings = {
+    plantName: document.getElementById('setPlantName').value.trim() || 'RMPP EP3',
+    deptName: document.getElementById('setDeptName').value.trim() || 'CRANE DEPARTMENT',
+    regularDutyHours: Number(document.getElementById('setRegHours').value) || 8,
+    shiftTimings: {
+      A: document.getElementById('setShiftA').value.trim() || DEFAULT_SETTINGS.shiftTimings.A,
+      B: document.getElementById('setShiftB').value.trim() || DEFAULT_SETTINGS.shiftTimings.B,
+      C: document.getElementById('setShiftC').value.trim() || DEFAULT_SETTINGS.shiftTimings.C,
+      General: document.getElementById('setShiftG').value.trim() || DEFAULT_SETTINGS.shiftTimings.General
+    },
+    halfDayWeight: Number(document.getElementById('setHalfDayWeight').value) || 0.5,
+    attDenomRule: document.getElementById('setAttDenomRule').value,
+    woRuleText: document.getElementById('setWoRuleText').value.trim(),
+    absenceThreshold: Number(document.getElementById('setAbsenceThreshold').value) || 3,
+    currency: document.getElementById('setCurrency').value.trim() || '₹',
+    otRates: {
+      'Normal OT': Number(document.getElementById('setRateNormal').value) || 0,
+      'Holiday OT': Number(document.getElementById('setRateHoliday').value) || 0,
+      'Weekly Off OT': Number(document.getElementById('setRateWo').value) || 0,
+      'Emergency OT': Number(document.getElementById('setRateEmergency').value) || 0
+    }
+  };
+  saveSettingsToLocalStorage();
+  renderAll();
+  showToast('All configuration settings saved');
+}
+
+function exportJsonBackup() {
+  const payload = {
+    app: 'RMPP EP3 – Crane Department Workforce System',
+    version: '3.0',
+    exportedAt: new Date().toISOString(),
+    settings: state.settings,
+    employees: state.employees,
+    dailyRecords: state.dailyRecords,
+    overtime: state.overtime,
+    closedMonths: state.closedMonths
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `RMPP_EP3_CraneDept_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('JSON Backup downloaded');
+}
+
+async function importJsonBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const data = JSON.parse(text);
+
+    if (!data || !Array.isArray(data.employees) || typeof data.dailyRecords !== 'object') {
+      alert('Invalid backup file format!');
+      return;
+    }
+    if (!confirm(`Restore backup containing ${data.employees.length} employees and ${Object.keys(data.dailyRecords).length} daily rosters?`)) {
+      return;
+    }
+
+    await idbClear('employees');
+    await idbClear('dailyRecords');
+    await idbClear('overtime');
+
+    for (const emp of data.employees) {
+      if (emp.id && emp.name) await idbPut('employees', emp);
+    }
+    for (const dt of Object.keys(data.dailyRecords)) {
+      await idbPut('dailyRecords', data.dailyRecords[dt]);
+    }
+    for (const ot of (data.overtime || [])) {
+      if (ot.id) await idbPut('overtime', ot);
+    }
+    if (data.closedMonths) {
+      await idbPut('meta', { key: 'closedMonths', value: data.closedMonths });
+    }
+    if (data.settings) {
+      state.settings = { ...DEFAULT_SETTINGS, ...data.settings };
+      saveSettingsToLocalStorage();
+    }
+
+    localStorage.setItem('rmpp_ep3_seeded_v3', '1');
+    await initApp();
+    showToast('Backup validated & restored successfully!');
+  } catch (err) {
+    alert('Failed to restore JSON backup: ' + err.message);
+  } finally {
+    event.target.value = '';
+  }
+}
+
+async function runDataIntegrityCheck() {
+  let fixedCount = 0;
+  for (const dt of Object.keys(state.dailyRecords)) {
+    const rec = getOrCreateDailyRecord(dt);
+    const seen = new Set();
+    SHIFTS.forEach(s => {
+      const cleanList = [];
+      rec.shifts[s].forEach(id => {
+        if (!seen.has(id)) {
+          seen.add(id);
+          cleanList.push(id);
+        } else {
+          fixedCount++;
+        }
+      });
+      rec.shifts[s] = cleanList;
+    });
+    await persistDailyRecord(dt);
+  }
+  renderAll();
+  showToast(fixedCount > 0 ? `Integrity check fixed ${fixedCount} duplicate allocation(s)` : 'Data Integrity Verified: 0 issues found');
+}
+
+async function factoryResetSystem() {
+  if (!confirm('CRITICAL WARNING: Erase all shift allocations, attendance, and overtime logs and restore the 9 default employees?')) return;
+  await idbClear('employees');
+  await idbClear('dailyRecords');
+  await idbClear('overtime');
+  await idbClear('meta');
+  localStorage.removeItem('rmpp_ep3_seeded_v3');
+  localStorage.removeItem('rmpp_ep3_settings_v3');
+  state.settings = { ...DEFAULT_SETTINGS };
+  await initApp();
+  showToast('Database reset to initial state');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+window.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
