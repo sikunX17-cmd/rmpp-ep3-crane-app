@@ -1,0 +1,8 @@
+{
+  "appId": "com.sikunx17.rmppep3",
+  "appName": "RMPP EP3 Crane Dept",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
